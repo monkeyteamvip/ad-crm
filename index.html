@@ -247,6 +247,7 @@ html[data-theme="light"] .stat.hero{background:linear-gradient(135deg,#2a2f6b 0%
 .tag.link a{color:var(--accent);text-decoration:none}
 .tag.src{background:transparent;border:1px solid var(--line2);color:var(--muted)}
 .tag.pkg{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.card-rest{margin-top:7px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
 .pkg-bar{margin-top:9px}
 .pkg-bar .pb-row{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
 .pkg-bar .pb-row b{color:var(--money);font-weight:600}
@@ -742,7 +743,7 @@ ru: {
   noWrite: 'У токена нет права записи Contents в {0}', decryptFail: 'Не удалось расшифровать данные на GitHub',
   saveFail: 'Не сохранилось на GitHub: {0}. Изменения пока лежат в этом браузере.', upToDate: 'Уже актуально', updated: 'Обновлено', refreshFail: 'Не удалось обновить: {0}',
   vFunnel: 'Воронка', vPlan: 'План / Календарь', vAll: 'Все заявки', collapse: 'Свернуть меню', expand: 'Развернуть меню',
-  pipeline: 'Вся воронка', pipelineHint: 'без архива', inWork: 'В работе', inWorkHint: 'заявка + бюджет', paidSum: 'Оплачено', postedSum: 'Пост размещён', deals: 'Сделки',
+  pipeline: 'Вся воронка', pipelineHint: 'без архива', inWork: 'В работе', inWorkHint: 'заявка + бюджет', inWorkRest: 'вкл. остаток пакетов {0}', restNote: 'остаток {0}', restSeg: 'остаток пакетов (в работе)', paidSum: 'Оплачено', postedSum: 'Пост размещён', deals: 'Сделки',
   dealsHint: 'активных · архив: {0}', activeDeals: 'активных сделок',
   emptyCol: 'Пока пусто', emptyColHint: 'Перетащи сюда карточку или нажми +', addDeal: 'Добавить сделку', drag: 'Перетащить', untitled: 'Без названия', postLink: 'пост ↗',
   deal: 'Сделка', newDeal: 'Новая сделка', stage: 'Этап', brand: 'Бренд / клиент', brandPh: 'Например, Acme AI', contact: 'Контакт (@handle или ссылка)',
@@ -783,7 +784,7 @@ en: {
   noWrite: 'The token has no Contents write access to {0}', decryptFail: 'Could not decrypt the data on GitHub',
   saveFail: 'Not saved to GitHub: {0}. Changes are kept in this browser for now.', upToDate: 'Already up to date', updated: 'Updated', refreshFail: 'Could not refresh: {0}',
   vFunnel: 'Pipeline', vPlan: 'Plan / Calendar', vAll: 'All deals', collapse: 'Collapse menu', expand: 'Expand menu',
-  pipeline: 'Total pipeline', pipelineHint: 'excl. archive', inWork: 'In progress', inWorkHint: 'request + budget', paidSum: 'Paid', postedSum: 'Post published', deals: 'Deals',
+  pipeline: 'Total pipeline', pipelineHint: 'excl. archive', inWork: 'In progress', inWorkHint: 'request + budget', inWorkRest: 'incl. package balance {0}', restNote: 'balance {0}', restSeg: 'package balance (in progress)', paidSum: 'Paid', postedSum: 'Post published', deals: 'Deals',
   dealsHint: 'active · archive: {0}', activeDeals: 'active deals',
   emptyCol: 'Nothing here yet', emptyColHint: 'Drag a card here or press +', addDeal: 'Add deal', drag: 'Drag', untitled: 'Untitled', postLink: 'post ↗',
   deal: 'Deal', newDeal: 'New deal', stage: 'Stage', brand: 'Brand / client', brandPh: 'e.g. Acme AI', contact: 'Contact (@handle or link)',
@@ -1229,6 +1230,10 @@ function paidOf(c) {
   return (c.stage === 'paid' || c.stage === 'posted') ? dealValue(c) : 0;
 }
 function leftOf(c) { return Math.max(0, dealValue(c) - paidOf(c)); }
+// stage sums: Paid / Post published count only money actually received; unpaid remainders count as in progress
+function isPaidStage(c) { const sid = stageById(c.stage).id; return sid === 'paid' || sid === 'posted'; }
+function stageSumOf(c) { return isPaidStage(c) ? paidOf(c) : dealValue(c); }
+function remainderOf(c) { return isPaidStage(c) ? leftOf(c) : 0; }
 function isPackage(c) { return hasNum(c.packageTotal) || hasNum(c.postsTotal) || c.format === 'пакет' || (Array.isArray(c.payments) && c.payments.length > 0); }
 function postsWord(n) { const w = t('postsW'); if (LANG === 'en') return n === 1 ? w[0] : w[1]; const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return w[0]; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return w[1]; return w[2]; }
 function packageHtml(c) {
@@ -1262,6 +1267,7 @@ function cardHtml(c) {
     (c.contact ? '<div class="card-contact">' + contactHtml(c.contact) + '</div>' : '') +
     (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '') +
     packageHtml(c) +
+    (remainderOf(c) > 0 ? '<div class="card-rest">' + esc(t('restNote', fmtMoney(remainderOf(c)))) + '</div>' : '') +
     (c.notes ? '<div class="card-notes">' + esc(c.notes) + '</div>' : '') +
     '<div class="card-foot"><button type="button" class="mv-btn" data-move="' + esc(c.id) + '">' + ICON_MOVE + '<span>' + esc(t('moveTo')) + '</span></button></div>' +
     '</article>';
@@ -1278,7 +1284,7 @@ function renderBoard() {
   S.data.cards.forEach((c) => byStage[stageById(c.stage).id].push(c));
   board.innerHTML = STAGES.map((s) => {
     const cards = byStage[s.id];
-    const sum = cards.reduce((a, c) => a + dealValue(c), 0);
+    const sum = cards.reduce((a, c) => a + stageSumOf(c), 0);
     return '<section class="col' + (s.muted ? ' muted' : '') + '" data-stage="' + s.id + '" style="--sc:' + s.color + '">' +
       '<div class="chev"><div class="chev-top"><span class="chev-name">' + esc(stageName(s)) + '</span>' +
       '<button class="add" data-add="' + s.id + '" title="' + esc(t('addDeal')) + '">' + ICON_PLUS + '</button></div>' +
@@ -1312,24 +1318,26 @@ function countUp(el, key, value, money) {
 function stageTotals() {
   const out = {};
   STAGES.forEach((s) => (out[s.id] = { n: 0, sum: 0 }));
-  S.data.cards.forEach((c) => { const o = out[stageById(c.stage).id]; o.n++; o.sum += dealValue(c); });
+  S.data.cards.forEach((c) => { const o = out[stageById(c.stage).id]; o.n++; o.sum += stageSumOf(c); o.rest = (o.rest || 0) + remainderOf(c); });
   return out;
 }
 function renderStats() {
   const T = stageTotals();
   const act = ['lead', 'budget', 'paid', 'posted'];
-  const total = act.reduce((a, k) => a + T[k].sum, 0);
+  const total = S.data.cards.filter((c) => act.includes(stageById(c.stage).id)).reduce((a, c) => a + dealValue(c), 0); // full deal value, incl. unpaid package remainders
   const totalN = act.reduce((a, k) => a + T[k].n, 0);
-  const work = T.lead.sum + T.budget.sum, workN = T.lead.n + T.budget.n;
-  const segs = act.map((k) => ({ k, sum: T[k].sum, color: stageById(k).color }));
+  const rest = (T.paid.rest || 0) + (T.posted.rest || 0);
+  const work = T.lead.sum + T.budget.sum + rest, workN = T.lead.n + T.budget.n;
+  const segs = act.map((k) => ({ k, sum: T[k].sum, color: stageById(k).color, label: stageName(stageById(k)) + ' ' + fmtMoney(T[k].sum) }));
+  if (rest > 0) segs.splice(2, 0, { k: 'rest', sum: rest, color: 'color-mix(in srgb, #8b5cf6 45%, transparent)', label: t('restSeg') + ' ' + fmtMoney(rest) });
   const anyMoney = segs.some((s) => s.sum > 0);
-  const bar = '<div class="fbar' + (anyMoney ? '' : ' empty') + '" title="' + esc(segs.map((s) => stageName(stageById(s.k)) + ' ' + fmtMoney(s.sum)).join(' · ')) + '">' +
+  const bar = '<div class="fbar' + (anyMoney ? '' : ' empty') + '" title="' + esc(segs.map((s) => s.label).join(' · ')) + '">' +
     segs.map((s) => '<span style="background:' + s.color + ';flex:' + (anyMoney ? Math.max(s.sum, total * 0.015) : 1) + ' 1 0"></span>').join('') + '</div>';
   const el = $('#stats');
   el.innerHTML =
     '<div class="stat hero"><div class="k">' + esc(t('pipeline')) + ' · ' + esc(t('pipelineHint')) + '</div><div class="v" data-stat="total">$0</div>' +
       '<div class="s">' + totalN + ' ' + esc(dealsWord(totalN)) + '</div>' + bar + '</div>' +
-    '<div class="stat"><div class="k"><i style="background:linear-gradient(90deg,#4f7cff,#8b5cf6)"></i>' + esc(t('inWork')) + '</div><div class="v" data-stat="work">$0</div><div class="s">' + esc(t('inWorkHint')) + ' · ' + workN + '</div></div>' +
+    '<div class="stat"><div class="k"><i style="background:linear-gradient(90deg,#4f7cff,#8b5cf6)"></i>' + esc(t('inWork')) + '</div><div class="v" data-stat="work">$0</div><div class="s">' + (rest > 0 ? esc(t('inWorkRest', fmtMoney(rest))) : esc(t('inWorkHint')) + ' · ' + workN) + '</div></div>' +
     '<div class="stat"><div class="k"><i style="background:#f59e0b"></i>' + esc(t('paidSum')) + '</div><div class="v" data-stat="paid">$0</div><div class="s">' + T.paid.n + ' ' + esc(dealsWord(T.paid.n)) + '</div></div>' +
     '<div class="stat"><div class="k"><i style="background:#16a36a"></i>' + esc(t('postedSum')) + '</div><div class="v" data-stat="posted">$0</div><div class="s">' + T.posted.n + ' ' + esc(dealsWord(T.posted.n)) + '</div></div>' +
     '<div class="stat"><div class="k">' + esc(t('deals')) + '</div><div class="v" data-stat="deals">0</div><div class="s">' + esc(t('dealsHint', T.archive.n)) + '</div></div>' +
