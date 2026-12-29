@@ -232,6 +232,7 @@ html[data-theme="light"] .stat.hero{background:linear-gradient(135deg,#2a2f6b 0%
 @keyframes land{0%{transform:scale(1.03);box-shadow:0 0 0 3px var(--accent-soft)}100%{transform:none}}
 .card-top{display:flex;align-items:flex-start;gap:8px}
 .card-brand{font-weight:600;font-size:14px;letter-spacing:-.005em;word-break:break-word;flex:1}
+.card-money .of{font-weight:500;font-size:.82em;color:var(--muted,#8a8f98);margin-left:1px}
 .card-money{font-weight:600;font-size:13.5px;color:var(--money);font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:1px}
 .grip{color:var(--muted2);width:22px;height:22px;display:grid;place-content:center;border-radius:7px;margin:-3px -5px 0 0;cursor:grab;touch-action:none;flex:none;transition:background .15s,color .15s}
 .grip:hover{color:var(--muted);background:var(--hover)}
@@ -743,7 +744,7 @@ ru: {
   noWrite: 'У токена нет права записи Contents в {0}', decryptFail: 'Не удалось расшифровать данные на GitHub',
   saveFail: 'Не сохранилось на GitHub: {0}. Изменения пока лежат в этом браузере.', upToDate: 'Уже актуально', updated: 'Обновлено', refreshFail: 'Не удалось обновить: {0}',
   vFunnel: 'Воронка', vPlan: 'План / Календарь', vAll: 'Все заявки', collapse: 'Свернуть меню', expand: 'Развернуть меню',
-  pipeline: 'Вся воронка', pipelineHint: 'без архива', inWork: 'В работе', inWorkHint: 'заявка + бюджет', inWorkRest: 'вкл. остаток пакетов {0}', restNote: 'остаток {0}', restSeg: 'остаток пакетов (в работе)', paidSum: 'Оплачено', postedSum: 'Пост размещён', deals: 'Сделки',
+  pipeline: 'Вся воронка', pipelineHint: 'без архива', inWork: 'В работе', inWorkHint: 'заявка + бюджет', inWorkRest: 'вкл. остаток пакетов {0}', restNote: 'остаток {0}', paidOfTotal: 'оплачено {0} из {1}', restSeg: 'остаток пакетов (в работе)', paidSum: 'Оплачено', postedSum: 'Пост размещён', deals: 'Сделки',
   dealsHint: 'активных · архив: {0}', activeDeals: 'активных сделок',
   emptyCol: 'Пока пусто', emptyColHint: 'Перетащи сюда карточку или нажми +', addDeal: 'Добавить сделку', drag: 'Перетащить', untitled: 'Без названия', postLink: 'пост ↗',
   deal: 'Сделка', newDeal: 'Новая сделка', stage: 'Этап', brand: 'Бренд / клиент', brandPh: 'Например, Acme AI', contact: 'Контакт (@handle или ссылка)',
@@ -784,7 +785,7 @@ en: {
   noWrite: 'The token has no Contents write access to {0}', decryptFail: 'Could not decrypt the data on GitHub',
   saveFail: 'Not saved to GitHub: {0}. Changes are kept in this browser for now.', upToDate: 'Already up to date', updated: 'Updated', refreshFail: 'Could not refresh: {0}',
   vFunnel: 'Pipeline', vPlan: 'Plan / Calendar', vAll: 'All deals', collapse: 'Collapse menu', expand: 'Expand menu',
-  pipeline: 'Total pipeline', pipelineHint: 'excl. archive', inWork: 'In progress', inWorkHint: 'request + budget', inWorkRest: 'incl. package balance {0}', restNote: 'balance {0}', restSeg: 'package balance (in progress)', paidSum: 'Paid', postedSum: 'Post published', deals: 'Deals',
+  pipeline: 'Total pipeline', pipelineHint: 'excl. archive', inWork: 'In progress', inWorkHint: 'request + budget', inWorkRest: 'incl. package balance {0}', restNote: 'balance {0}', paidOfTotal: 'paid {0} of {1}', restSeg: 'package balance (in progress)', paidSum: 'Paid', postedSum: 'Post published', deals: 'Deals',
   dealsHint: 'active · archive: {0}', activeDeals: 'active deals',
   emptyCol: 'Nothing here yet', emptyColHint: 'Drag a card here or press +', addDeal: 'Add deal', drag: 'Drag', untitled: 'Untitled', postLink: 'post ↗',
   deal: 'Deal', newDeal: 'New deal', stage: 'Stage', brand: 'Brand / client', brandPh: 'e.g. Acme AI', contact: 'Contact (@handle or link)',
@@ -1260,7 +1261,8 @@ function cardHtml(c) {
   if (pu) tags.push('<span class="tag link"><a href="' + esc(pu) + '" target="_blank" rel="noopener" data-link>' + esc(t('postLink')) + '</a></span>');
   if (c.source) tags.push('<span class="tag src">' + esc(c.source) + '</span>');
   const dv = dealValue(c);
-  const money = (dv || (c.budget !== '' && c.budget != null)) ? '<span class="card-money">' + esc(fmtMoney(dv)) + '</span>' : '';
+  const partPaid = isPaidStage(c) && paidOf(c) < dv;
+  const money = (dv || (c.budget !== '' && c.budget != null)) ? '<span class="card-money"' + (partPaid ? ' title="' + esc(t('paidOfTotal', [fmtMoney(paidOf(c)), fmtMoney(dv)])) + '"' : '') + '>' + esc(fmtMoney(partPaid ? paidOf(c) : dv)) + (partPaid ? '<span class="of"> / ' + esc(fmtMoney(dv)) + '</span>' : '') + '</span>' : '';
   return '<article class="card" data-id="' + esc(c.id) + '" tabindex="0">' +
     '<div class="card-top"><div class="card-brand">' + esc(c.brand || t('untitled')) + '</div>' + money +
     '<div class="grip" data-grip title="' + esc(t('drag')) + '">' + ICON_GRIP + '</div></div>' +
