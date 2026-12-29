@@ -238,6 +238,26 @@ html[data-theme="light"] .stat.hero{background:linear-gradient(135deg,#2a2f6b 0%
 .tag.date.overdue{background:var(--over);color:var(--over-tx)}
 .tag.link a{color:var(--accent);text-decoration:none}
 .tag.src{background:transparent;border:1px solid var(--line2);color:var(--muted)}
+.tag.pkg{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pkg-bar{margin-top:9px}
+.pkg-bar .pb-row{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.pkg-bar .pb-row b{color:var(--money);font-weight:600}
+.pkg-bar .pb-track{height:4px;border-radius:999px;background:var(--chip);overflow:hidden}
+.pkg-bar .pb-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#1f9d63,#4fd39a);transition:width .5s var(--ease)}
+.pkg-box{border:1px solid var(--line);border-radius:16px;padding:12px 12px 2px;margin:2px 0 14px;background:var(--bg2)}
+.pkg-box h3{font-size:12px;color:var(--muted);margin:0 0 10px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;display:flex;justify-content:space-between}
+.pkg-box h3 span{color:var(--money);text-transform:none;letter-spacing:0;font-variant-numeric:tabular-nums}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 10px}
+.pay-list{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:6px}
+.pay-list li{display:flex;align-items:center;gap:9px;font-size:12.5px;padding:6px 10px;border-radius:12px;background:var(--chip)}
+.pay-list li time{color:var(--muted);font-variant-numeric:tabular-nums;min-width:74px}
+.pay-list li b{color:var(--money);font-variant-numeric:tabular-nums}
+.pay-list li .pn{flex:1;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pay-list li button{border:0;background:transparent;color:var(--muted2);cursor:pointer;font-size:15px;line-height:1;padding:2px 4px;border-radius:6px}
+.pay-list li button:hover{color:var(--danger);background:var(--hover)}
+.pay-add{display:grid;grid-template-columns:130px 90px 1fr auto;gap:8px;margin-bottom:12px;align-items:center}
+.pay-empty{font-size:12.5px;color:var(--muted2);margin:0 0 10px}
+@media (max-width:720px){.grid4{grid-template-columns:1fr 1fr}.pay-add{grid-template-columns:1fr 1fr}.pay-add .input:nth-child(3){grid-column:1 / -1}}
 .tag.src::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent2);opacity:.8}
 .tag.stage i{width:6px;height:6px;border-radius:50%;background:currentColor}
 .card-notes{margin-top:8px;font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
@@ -504,6 +524,11 @@ ru: {
   allTitle: 'Все заявки', search: 'Поиск по бренду, контакту, источнику…', all: 'Все',
   cBrand: 'Бренд', cFormat: 'Формат', cStage: 'Этап', cBudget: 'Бюджет', cDate: 'Дата поста', cSource: 'Источник', cContact: 'Контакт',
   total: 'Итого', nothingFound: 'Ничего не найдено', nothingFoundHint: 'Попробуй другой запрос или фильтр.', allEmpty: 'Заявок пока нет', allEmptyHint: 'Добавь первую сделку в воронке или просто напиши мне в чат.',
+  pkg: 'Пакет', pkgTotal: 'Сумма пакета, $', pkgPaid: 'Оплачено, $', postsTotal: 'Постов в пакете', postsDone: 'Постов вышло',
+  postsW: ['пост', 'поста', 'постов'], payments: 'Платежи', payDate: 'Дата', payAmount: 'Сумма, $', payNote: 'Комментарий', addPayment: 'Добавить платёж',
+  noPayments: 'Платежей пока нет', removePayment: 'Убрать платёж', payNeedAmount: 'Укажи сумму платежа',
+  received: 'Оплачено фактически', receivedHint: 'получено денег по всем сделкам', awaiting: 'Ожидает оплаты', awaitingHint: 'стоимость минус оплачено, активные сделки',
+  cPaid: 'Оплачено', cLeft: 'Остаток', pkgHint: 'пакет',
   dealsN: ['сделка', 'сделки', 'сделок'],
   fmt: { 'пост': 'пост', 'квота': 'квота', 'репост': 'репост', 'статья': 'статья', 'коммент': 'коммент', 'пакет': 'пакет' },
 },
@@ -539,6 +564,11 @@ en: {
   allTitle: 'All deals', search: 'Search brand, contact, source…', all: 'All',
   cBrand: 'Brand', cFormat: 'Format', cStage: 'Stage', cBudget: 'Budget', cDate: 'Post date', cSource: 'Source', cContact: 'Contact',
   total: 'Total', nothingFound: 'Nothing found', nothingFoundHint: 'Try another search or filter.', allEmpty: 'No deals yet', allEmptyHint: 'Add the first deal in the pipeline, or just tell me in chat.',
+  pkg: 'Package', pkgTotal: 'Package total, $', pkgPaid: 'Paid, $', postsTotal: 'Posts in package', postsDone: 'Posts published',
+  postsW: ['post', 'posts', 'posts'], payments: 'Payments', payDate: 'Date', payAmount: 'Amount, $', payNote: 'Note', addPayment: 'Add payment',
+  noPayments: 'No payments yet', removePayment: 'Remove payment', payNeedAmount: 'Enter the payment amount',
+  received: 'Actually paid', receivedHint: 'money received across all deals', awaiting: 'Awaiting payment', awaitingHint: 'value minus paid, active deals',
+  cPaid: 'Paid', cLeft: 'Balance', pkgHint: 'package',
   dealsN: ['deal', 'deals', 'deals'],
   fmt: { 'пост': 'post', 'квота': 'quote', 'репост': 'repost', 'статья': 'article', 'коммент': 'comment', 'пакет': 'package' },
 }};
@@ -948,6 +978,33 @@ function contactHtml(c) {
 function isOverdue(c) { return !!c.postDate && c.postDate < todayYmd() && (c.stage === 'budget' || c.stage === 'paid'); }
 function stageBadge(sid) { const s = stageById(sid); return '<span class="stage-badge" style="--sc:' + s.color + '"><i></i>' + esc(stageName(s)) + '</span>'; }
 
+/* ---- packages & payments ---- */
+function hasNum(v) { return v !== '' && v != null && Number.isFinite(Number(v)); }
+function dealValue(c) { return hasNum(c.packageTotal) ? Number(c.packageTotal) : (Number(c.budget) || 0); }
+// money actually received: explicit "paid"; a card in Paid / Post published without it counts as fully paid
+function paidOf(c) {
+  if (hasNum(c.paid)) return Number(c.paid);
+  return (c.stage === 'paid' || c.stage === 'posted') ? dealValue(c) : 0;
+}
+function leftOf(c) { return Math.max(0, dealValue(c) - paidOf(c)); }
+function isPackage(c) { return hasNum(c.packageTotal) || hasNum(c.postsTotal) || c.format === 'пакет' || (Array.isArray(c.payments) && c.payments.length > 0); }
+function postsWord(n) { const w = t('postsW'); if (LANG === 'en') return n === 1 ? w[0] : w[1]; const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return w[0]; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return w[1]; return w[2]; }
+function packageHtml(c) {
+  if (!isPackage(c)) return '';
+  const done = hasNum(c.postsDone) ? Number(c.postsDone) : 0;
+  const tot = hasNum(c.postsTotal) ? Number(c.postsTotal) : null;
+  const prog = tot != null ? ' · ' + done + '/' + tot + ' ' + postsWord(tot) : (done ? ' · ' + done + ' ' + postsWord(done) : '');
+  let html = '<div class="tags" style="margin-top:8px"><span class="tag pkg">' + esc(t('pkg')) + esc(prog) + '</span></div>';
+  const total = hasNum(c.packageTotal) ? Number(c.packageTotal) : dealValue(c);
+  if (total > 0 || hasNum(c.paid)) {
+    const paid = paidOf(c);
+    const pct = total > 0 ? Math.max(0, Math.min(100, paid / total * 100)) : 0;
+    html += '<div class="pkg-bar"><div class="pb-row"><span><b>' + esc(fmtMoney(paid)) + '</b> / ' + esc(fmtMoney(total)) + '</span><span>' + Math.round(pct) + '%</span></div>' +
+      '<div class="pb-track"><div class="pb-fill" style="width:' + pct.toFixed(1) + '%"></div></div></div>';
+  }
+  return html;
+}
+
 function cardHtml(c) {
   const tags = [];
   if (c.format) tags.push('<span class="tag">' + esc(fmtName(c.format)) + '</span>');
@@ -955,12 +1012,14 @@ function cardHtml(c) {
   const pu = safeUrl(c.postUrl);
   if (pu) tags.push('<span class="tag link"><a href="' + esc(pu) + '" target="_blank" rel="noopener" data-link>' + esc(t('postLink')) + '</a></span>');
   if (c.source) tags.push('<span class="tag src">' + esc(c.source) + '</span>');
-  const money = (c.budget !== '' && c.budget != null) ? '<span class="card-money">' + esc(fmtMoney(c.budget)) + '</span>' : '';
+  const dv = dealValue(c);
+  const money = (dv || (c.budget !== '' && c.budget != null)) ? '<span class="card-money">' + esc(fmtMoney(dv)) + '</span>' : '';
   return '<article class="card" data-id="' + esc(c.id) + '" tabindex="0">' +
     '<div class="card-top"><div class="card-brand">' + esc(c.brand || t('untitled')) + '</div>' + money +
     '<div class="grip" data-grip title="' + esc(t('drag')) + '">' + ICON_GRIP + '</div></div>' +
     (c.contact ? '<div class="card-contact">' + contactHtml(c.contact) + '</div>' : '') +
     (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '') +
+    packageHtml(c) +
     (c.notes ? '<div class="card-notes">' + esc(c.notes) + '</div>' : '') +
     '</article>';
 }
@@ -976,7 +1035,7 @@ function renderBoard() {
   S.data.cards.forEach((c) => byStage[stageById(c.stage).id].push(c));
   board.innerHTML = STAGES.map((s) => {
     const cards = byStage[s.id];
-    const sum = cards.reduce((a, c) => a + (Number(c.budget) || 0), 0);
+    const sum = cards.reduce((a, c) => a + dealValue(c), 0);
     return '<section class="col' + (s.muted ? ' muted' : '') + '" data-stage="' + s.id + '" style="--sc:' + s.color + '">' +
       '<div class="chev"><div class="chev-top"><span class="chev-name">' + esc(stageName(s)) + '</span>' +
       '<button class="add" data-add="' + s.id + '" title="' + esc(t('addDeal')) + '">' + ICON_PLUS + '</button></div>' +
@@ -1009,7 +1068,7 @@ function countUp(el, key, value, money) {
 function stageTotals() {
   const out = {};
   STAGES.forEach((s) => (out[s.id] = { n: 0, sum: 0 }));
-  S.data.cards.forEach((c) => { const o = out[stageById(c.stage).id]; o.n++; o.sum += Number(c.budget) || 0; });
+  S.data.cards.forEach((c) => { const o = out[stageById(c.stage).id]; o.n++; o.sum += dealValue(c); });
   return out;
 }
 function renderStats() {
@@ -1029,12 +1088,17 @@ function renderStats() {
     '<div class="stat"><div class="k"><i style="background:linear-gradient(90deg,#4f7cff,#8b5cf6)"></i>' + esc(t('inWork')) + '</div><div class="v" data-stat="work">$0</div><div class="s">' + esc(t('inWorkHint')) + ' · ' + workN + '</div></div>' +
     '<div class="stat"><div class="k"><i style="background:#f59e0b"></i>' + esc(t('paidSum')) + '</div><div class="v" data-stat="paid">$0</div><div class="s">' + T.paid.n + ' ' + esc(dealsWord(T.paid.n)) + '</div></div>' +
     '<div class="stat"><div class="k"><i style="background:#16a36a"></i>' + esc(t('postedSum')) + '</div><div class="v" data-stat="posted">$0</div><div class="s">' + T.posted.n + ' ' + esc(dealsWord(T.posted.n)) + '</div></div>' +
-    '<div class="stat"><div class="k">' + esc(t('deals')) + '</div><div class="v" data-stat="deals">0</div><div class="s">' + esc(t('dealsHint', T.archive.n)) + '</div></div>';
+    '<div class="stat"><div class="k">' + esc(t('deals')) + '</div><div class="v" data-stat="deals">0</div><div class="s">' + esc(t('dealsHint', T.archive.n)) + '</div></div>' +
+    '<div class="stat"><div class="k"><i style="background:var(--ok)"></i>' + esc(t('received')) + '</div><div class="v" data-stat="received">$0</div><div class="s">' + esc(t('receivedHint')) + '</div></div>' +
+    '<div class="stat"><div class="k"><i style="background:var(--warn)"></i>' + esc(t('awaiting')) + '</div><div class="v" data-stat="awaiting">$0</div><div class="s">' + esc(t('awaitingHint')) + '</div></div>';
   countUp($('[data-stat="total"]', el), 'total', total, true);
   countUp($('[data-stat="work"]', el), 'work', work, true);
   countUp($('[data-stat="paid"]', el), 'paid', T.paid.sum, true);
   countUp($('[data-stat="posted"]', el), 'posted', T.posted.sum, true);
   countUp($('[data-stat="deals"]', el), 'deals', totalN, false);
+  const live = S.data.cards.filter((c) => c.stage !== 'archive');
+  countUp($('[data-stat="received"]', el), 'received', live.reduce((a, c) => a + paidOf(c), 0), true);
+  countUp($('[data-stat="awaiting"]', el), 'awaiting', live.reduce((a, c) => a + leftOf(c), 0), true);
 }
 
 function render() {
@@ -1058,7 +1122,7 @@ function tlItem(c) {
     '<div class="tl-date"><b>' + (d ? d.getDate() : '?') + '</b><span>' + esc(mon) + '</span></div>' +
     '<div class="tl-main"><div class="tl-brand">' + esc(c.brand || t('untitled')) + '</div><div class="tl-meta">' + stageBadge(c.stage) +
       (c.format ? '<span class="tag">' + esc(fmtName(c.format)) + '</span>' : '') + (c.source ? '<span class="tag src">' + esc(c.source) + '</span>' : '') + '</div></div>' +
-    '<div class="tl-sum">' + ((c.budget !== '' && c.budget != null) ? esc(fmtMoney(c.budget)) : '') + '</div></div>';
+    '<div class="tl-sum">' + ((dealValue(c) || (c.budget !== '' && c.budget != null)) ? esc(fmtMoney(dealValue(c))) : '') + '</div></div>';
 }
 function renderPlan() {
   const cards = planCards();
@@ -1084,7 +1148,7 @@ function renderPlan() {
   if (!cards.length) tl = emptyHtml(t('planEmpty'), t('planEmptyHint'));
   else order.forEach(([g, k]) => {
     if (!groups[g].length) return;
-    const sum = groups[g].reduce((a, c) => a + (Number(c.budget) || 0), 0);
+    const sum = groups[g].reduce((a, c) => a + dealValue(c), 0);
     tl += '<div class="grp ' + g + '"><div class="grp-h"><span>' + esc(t(k)) + '</span><span class="n">' + groups[g].length + '</span><span class="gs">' + esc(fmtMoney(sum)) + '</span></div><div class="tl">' + groups[g].map(tlItem).join('') + '</div></div>';
   });
   if (cards.length && !tl) tl = emptyHtml(t('planEmpty'), t('planEmptyHint'));
@@ -1102,7 +1166,7 @@ function renderPlan() {
   for (let i = 0; i < weeks * 7; i++) {
     const d = addDays(start, i), k = ymd(d);
     const list = byDay[k] || [];
-    const sum = list.reduce((a, c) => a + (Number(c.budget) || 0), 0);
+    const sum = list.reduce((a, c) => a + dealValue(c), 0);
     const max = 3;
     days += '<div class="day' + (d.getMonth() !== m.getMonth() ? ' out' : '') + (k === today ? ' today' : '') + '"><div class="dn"><span>' + d.getDate() + '</span>' + (sum ? '<em>' + esc(fmtMoney(sum)) + '</em>' : '') + '</div>' +
       list.slice(0, max).map((c) => '<div class="chip" data-open="' + esc(c.id) + '" style="--sc:' + stageById(c.stage).color + '" title="' + esc((c.brand || '') + ((c.budget !== '' && c.budget != null) ? ' · ' + fmtMoney(c.budget) : '') + ' · ' + stageName(stageById(c.stage))) + '"><span>' + esc(c.brand || t('untitled')) + '</span></div>').join('') +
@@ -1134,10 +1198,12 @@ $('#planView').addEventListener('click', (e) => {
 /* ======================= all deals table ======================= */
 const A = { sort: 'created', dir: 1, q: '', stage: '' };
 const COLS = [
-  ['brand', 'cBrand'], ['format', 'cFormat'], ['stage', 'cStage'], ['budget', 'cBudget', 'r'], ['postDate', 'cDate'], ['source', 'cSource'],
+  ['brand', 'cBrand'], ['format', 'cFormat'], ['stage', 'cStage'], ['budget', 'cBudget', 'r'], ['paid', 'cPaid', 'r'], ['left', 'cLeft', 'r'], ['postDate', 'cDate'], ['source', 'cSource'],
 ];
 function sortVal(c, k) {
-  if (k === 'budget') return Number(c.budget) || 0;
+  if (k === 'budget') return dealValue(c);
+  if (k === 'paid') return paidOf(c);
+  if (k === 'left') return leftOf(c);
   if (k === 'stage') return STAGES.findIndex((s) => s.id === c.stage);
   if (k === 'format') return fmtName(c.format || '').toLowerCase();
   if (k === 'postDate') return c.postDate || '9999';
@@ -1148,16 +1214,20 @@ function renderAll() {
   const q = A.q.trim().toLowerCase();
   let rows = S.data.cards.filter((c) => (!A.stage || c.stage === A.stage) && (!q || [c.brand, c.contact, c.source, c.notes, c.format].some((v) => String(v || '').toLowerCase().includes(q))));
   rows.sort((a, b) => { const x = sortVal(a, A.sort), y = sortVal(b, A.sort); return (x > y ? 1 : x < y ? -1 : 0) * A.dir; });
-  const sum = rows.reduce((a, c) => a + (Number(c.budget) || 0), 0);
+  const sum = rows.reduce((a, c) => a + dealValue(c), 0);
+  const sumPaid = rows.reduce((a, c) => a + paidOf(c), 0);
+  const sumLeft = rows.reduce((a, c) => a + leftOf(c), 0);
   const head = COLS.map(([k, lbl, r]) => '<th data-sort="' + k + '"' + (r ? ' class="r"' : '') + '>' + esc(t(lbl)) + '<span class="arr">' + (A.sort === k ? (A.dir > 0 ? '↑' : '↓') : '') + '</span></th>').join('');
   let body;
-  if (!S.data.cards.length) body = '<tr><td colspan="6" style="padding:0;border:0">' + emptyHtml(t('allEmpty'), t('allEmptyHint')) + '</td></tr>';
-  else if (!rows.length) body = '<tr><td colspan="6" style="padding:0;border:0">' + emptyHtml(t('nothingFound'), t('nothingFoundHint')) + '</td></tr>';
+  if (!S.data.cards.length) body = '<tr><td colspan="8" style="padding:0;border:0">' + emptyHtml(t('allEmpty'), t('allEmptyHint')) + '</td></tr>';
+  else if (!rows.length) body = '<tr><td colspan="8" style="padding:0;border:0">' + emptyHtml(t('nothingFound'), t('nothingFoundHint')) + '</td></tr>';
   else body = rows.map((c) => '<tr data-open="' + esc(c.id) + '">' +
     '<td class="brand">' + esc(c.brand || t('untitled')) + (c.contact ? '<span class="sub">' + esc(c.contact) + '</span>' : '') + '</td>' +
     '<td>' + (c.format ? '<span class="tag">' + esc(fmtName(c.format)) + '</span>' : '<span class="sub">-</span>') + '</td>' +
     '<td>' + stageBadge(c.stage) + '</td>' +
-    '<td class="money">' + ((c.budget !== '' && c.budget != null) ? esc(fmtMoney(c.budget)) : '-') + '</td>' +
+    '<td class="money">' + ((dealValue(c) || (c.budget !== '' && c.budget != null)) ? esc(fmtMoney(dealValue(c))) : '-') + (isPackage(c) ? '<span class="sub">' + esc(t('pkgHint')) + (hasNum(c.postsTotal) ? ' ' + (hasNum(c.postsDone) ? Number(c.postsDone) : 0) + '/' + Number(c.postsTotal) : '') + '</span>' : '') + '</td>' +
+    '<td class="money">' + esc(fmtMoney(paidOf(c))) + '</td>' +
+    '<td class="money">' + esc(fmtMoney(leftOf(c))) + '</td>' +
     '<td class="dt' + (isOverdue(c) ? '' : '') + '">' + (c.postDate ? '<span' + (isOverdue(c) ? ' class="tag date overdue"' : '') + '>' + esc(fmtDate(c.postDate)) + '</span>' : '-') + '</td>' +
     '<td>' + (c.source ? '<span class="tag src">' + esc(c.source) + '</span>' : '<span class="sub">-</span>') + '</td></tr>').join('');
   const wrap = $('#allView');
@@ -1167,7 +1237,7 @@ function renderAll() {
     '<input class="input" id="allSearch" placeholder="' + esc(t('search')) + '" value="' + esc(A.q) + '" autocomplete="off">' +
     '<div class="seg"><button type="button" data-filter=""' + (!A.stage ? ' class="on"' : '') + '>' + esc(t('all')) + '</button>' + STAGES.map((s) => '<button type="button" data-filter="' + s.id + '"' + (A.stage === s.id ? ' class="on"' : '') + '>' + esc(stageName(s)) + '</button>').join('') + '</div></div>' +
     '<div class="tbl-scroll"><table class="tbl"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody>' +
-    (rows.length ? '<tfoot><tr><td colspan="3">' + esc(t('total')) + ' · ' + rows.length + ' ' + esc(dealsWord(rows.length)) + '</td><td class="money">' + esc(fmtMoney(sum)) + '</td><td colspan="2"></td></tr></tfoot>' : '') +
+    (rows.length ? '<tfoot><tr><td colspan="3">' + esc(t('total')) + ' · ' + rows.length + ' ' + esc(dealsWord(rows.length)) + '</td><td class="money">' + esc(fmtMoney(sum)) + '</td><td class="money">' + esc(fmtMoney(sumPaid)) + '</td><td class="money">' + esc(fmtMoney(sumLeft)) + '</td><td colspan="2"></td></tr></tfoot>' : '') +
     '</table></div></div>';
   if (hadFocus) { const s = $('#allSearch'); s.focus(); try { s.setSelectionRange(caret, caret); } catch (e) {} }
 }
@@ -1185,7 +1255,7 @@ $('#allView').addEventListener('click', (e) => {
 let editing = null; // {id|null, stage}
 function openCard(id, stage) {
   const c = id ? S.data.cards.find((x) => x.id === id) : null;
-  editing = { id: c ? c.id : null, stage: c ? c.stage : (stage || STAGES[0].id) };
+  editing = { id: c ? c.id : null, stage: c ? c.stage : (stage || STAGES[0].id), payments: c ? paymentsOf(c).map((p) => Object.assign({}, p)) : [] };
   const v = c || { brand: '', contact: '', format: 'пост', budget: '', postDate: '', postUrl: '', notes: '', source: '', history: [] };
   const ov = document.createElement('div');
   ov.className = 'overlay'; ov.id = 'cardModal';
@@ -1202,6 +1272,7 @@ function openCard(id, stage) {
       '<div class="field"><label for="f_date">' + esc(t('postDate')) + '</label><input class="input" id="f_date" type="date" value="' + esc(v.postDate) + '"></div>' +
       '<div class="field"><label for="f_url">' + esc(t('postUrl')) + '</label><input class="input" id="f_url" type="url" inputmode="url" value="' + esc(v.postUrl) + '" placeholder="https://x.com/…" autocapitalize="off"></div>' +
     '</div>' +
+    packageFormHtml(v) +
     '<div class="field"><label for="f_source">' + esc(t('source')) + '</label><input class="input" id="f_source" list="srcList" value="' + esc(v.source || '') + '" placeholder="' + esc(t('sourcePh')) + '" autocomplete="off"><datalist id="srcList">' + [...new Set(SOURCES.concat(S.data.cards.map((x) => x.source).filter(Boolean)))].map((s) => '<option value="' + esc(s) + '">').join('') + '</datalist></div>' +
     '<div class="field"><label for="f_notes">' + esc(t('notes')) + '</label><textarea class="input" id="f_notes" placeholder="' + esc(t('notesPh')) + '">' + esc(v.notes) + '</textarea></div>' +
     (c && c.history && c.history.length ? '<div class="hist"><h3>' + esc(t('history')) + '</h3><ul>' + c.history.slice().reverse().map((h) => {
@@ -1220,6 +1291,7 @@ function openCard(id, stage) {
     ov.querySelectorAll('.stage-pill').forEach((p) => p.classList.toggle('on', p === b));
   });
   $('#cardForm', ov).addEventListener('submit', (e) => { e.preventDefault(); submitCard(ov); });
+  wirePackageForm(ov);
   const del = $('#deleteBtn', ov);
   if (del) del.addEventListener('click', () => {
     if (del.dataset.sure) { deleteCard(editing.id); closeModal(ov); return; }
@@ -1227,6 +1299,71 @@ function openCard(id, stage) {
   });
   setTimeout(() => { if (window.innerWidth > 720) $('#f_brand', ov).focus(); }, 50);
 }
+function paymentsOf(v) { return Array.isArray(v.payments) ? v.payments.filter((p) => p && typeof p === 'object') : []; }
+function packageFormHtml(v) {
+  const pays = paymentsOf(v);
+  const val = (x) => hasNum(x) ? esc(x) : '';
+  return '<div class="pkg-box"><h3>' + esc(t('pkg')) + '<span id="pkgSummary"></span></h3>' +
+    '<div class="grid4">' +
+      '<div class="field"><label for="f_pkgtotal">' + esc(t('pkgTotal')) + '</label><input class="input" id="f_pkgtotal" type="number" inputmode="decimal" min="0" step="0.01" value="' + val(v.packageTotal) + '" placeholder="540"></div>' +
+      '<div class="field"><label for="f_paid">' + esc(t('pkgPaid')) + '</label><input class="input" id="f_paid" type="number" inputmode="decimal" min="0" step="0.01" value="' + val(v.paid) + '" placeholder="180"></div>' +
+      '<div class="field"><label for="f_poststotal">' + esc(t('postsTotal')) + '</label><input class="input" id="f_poststotal" type="number" inputmode="numeric" min="0" step="1" value="' + val(v.postsTotal) + '" placeholder="3"></div>' +
+      '<div class="field"><label for="f_postsdone">' + esc(t('postsDone')) + '</label><input class="input" id="f_postsdone" type="number" inputmode="numeric" min="0" step="1" value="' + val(v.postsDone) + '" placeholder="0"></div>' +
+    '</div>' +
+    '<div class="field" style="margin-bottom:8px"><label>' + esc(t('payments')) + '</label></div>' +
+    '<ul class="pay-list" id="payList"></ul>' +
+    '<div class="pay-add">' +
+      '<input class="input" id="p_date" type="date" value="' + esc(todayYmd()) + '" aria-label="' + esc(t('payDate')) + '">' +
+      '<input class="input" id="p_amount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="$" aria-label="' + esc(t('payAmount')) + '">' +
+      '<input class="input" id="p_note" placeholder="' + esc(t('payNote')) + '" autocomplete="off" aria-label="' + esc(t('payNote')) + '">' +
+      '<button type="button" class="btn sm" id="p_add">' + esc(t('addPayment')) + '</button>' +
+    '</div></div>';
+}
+function renderPayList(ov) {
+  const ul = $('#payList', ov);
+  if (!ul) return;
+  const pays = editing.payments;
+  ul.innerHTML = pays.length ? pays.map((p, i) => '<li><time>' + esc(p.date ? fmtDate(p.date) + '.' + String(p.date).slice(0, 4) : '-') + '</time><b>' + esc(fmtMoney(p.amount)) + '</b><span class="pn">' + esc(p.note || '') + '</span>' +
+    '<button type="button" data-pay-del="' + i + '" title="' + esc(t('removePayment')) + '">×</button></li>').join('') : '';
+  const box = ul.parentElement.querySelector('.pay-empty');
+  if (box) box.remove();
+  if (!pays.length) ul.insertAdjacentHTML('afterend', '<p class="pay-empty">' + esc(t('noPayments')) + '</p>');
+  const sumEl = $('#pkgSummary', ov);
+  if (sumEl) {
+    const pt = $('#f_pkgtotal', ov).value.trim(), pd = $('#f_paid', ov).value.trim();
+    sumEl.textContent = pt !== '' ? fmtMoney(Number(pd.replace(',', '.')) || 0) + ' / ' + fmtMoney(Number(pt.replace(',', '.')) || 0) : '';
+  }
+}
+function numOrEmpty(sel, ov) {
+  const raw = $(sel, ov).value.trim().replace(',', '.');
+  if (raw === '') return '';
+  const n = Number(raw);
+  return Number.isFinite(n) ? n : '';
+}
+function wirePackageForm(ov) {
+  renderPayList(ov);
+  ['#f_pkgtotal', '#f_paid'].forEach((s) => $(s, ov).addEventListener('input', () => renderPayList(ov)));
+  $('#p_add', ov).addEventListener('click', () => {
+    const amt = numOrEmpty('#p_amount', ov);
+    if (amt === '' || amt <= 0) { $('#p_amount', ov).focus(); toast(t('payNeedAmount')); return; }
+    editing.payments.push({ date: $('#p_date', ov).value || todayYmd(), amount: amt, note: $('#p_note', ov).value.trim() });
+    const paidEl = $('#f_paid', ov);
+    paidEl.value = String(Math.round(((Number(String(paidEl.value).replace(',', '.')) || 0) + amt) * 100) / 100);
+    $('#p_amount', ov).value = ''; $('#p_note', ov).value = '';
+    renderPayList(ov);
+  });
+  $('#payList', ov).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-pay-del]'); if (!b) return;
+    const i = Number(b.dataset.payDel);
+    const p = editing.payments[i];
+    if (!p) return;
+    editing.payments.splice(i, 1);
+    const paidEl = $('#f_paid', ov);
+    paidEl.value = String(Math.max(0, Math.round(((Number(String(paidEl.value).replace(',', '.')) || 0) - (Number(p.amount) || 0)) * 100) / 100));
+    renderPayList(ov);
+  });
+}
+
 function xIcon() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'; }
 function closeModal(ov) {
   if (!ov || ov.classList.contains('closing')) return;
@@ -1247,20 +1384,31 @@ function submitCard(ov) {
     postUrl: $('#f_url', ov).value.trim(),
     source: $('#f_source', ov).value.trim(),
     notes: $('#f_notes', ov).value.trim(),
+    packageTotal: numOrEmpty('#f_pkgtotal', ov),
+    paid: numOrEmpty('#f_paid', ov),
+    postsTotal: numOrEmpty('#f_poststotal', ov),
+    postsDone: numOrEmpty('#f_postsdone', ov),
   };
+  const pays = (editing.payments || []).map((p) => Object.assign({}, p));
   if (!fields.brand && !fields.contact) { $('#f_brand', ov).focus(); toast(t('needBrand')); return; }
   const tm = nowIso();
   if (editing.id) {
     const c = S.data.cards.find((x) => x.id === editing.id);
     if (!c) { closeModal(ov); return; }
     const moved = c.stage !== editing.stage;
-    const diff = Object.keys(fields).some((k) => String(c[k] == null ? '' : c[k]) !== String(fields[k]));
+    const diff = Object.keys(fields).some((k) => String(c[k] == null ? '' : c[k]) !== String(fields[k])) ||
+      JSON.stringify(paymentsOf(c)) !== JSON.stringify(pays);
     if (!moved && !diff) { closeModal(ov); return; }
     Object.assign(c, fields);
+    if (pays.length || Array.isArray(c.payments)) c.payments = pays;
+    ['packageTotal', 'paid', 'postsTotal', 'postsDone'].forEach((k) => { if (c[k] === '' && !(k in c)) delete c[k]; });
     if (moved) { c.history.push({ at: tm, from: c.stage, to: editing.stage }); c.stage = editing.stage; }
     c.updatedAt = tm;
   } else {
-    S.data.cards.push(Object.assign({ id: uid(), stage: editing.stage, createdAt: tm, updatedAt: tm, history: [{ at: tm, from: null, to: editing.stage }] }, fields));
+    const nc = Object.assign({ id: uid(), stage: editing.stage, createdAt: tm, updatedAt: tm, history: [{ at: tm, from: null, to: editing.stage }] }, fields);
+    ['packageTotal', 'paid', 'postsTotal', 'postsDone'].forEach((k) => { if (nc[k] === '') delete nc[k]; });
+    if (pays.length) nc.payments = pays;
+    S.data.cards.push(nc);
   }
   closeModal(ov);
   changed();
