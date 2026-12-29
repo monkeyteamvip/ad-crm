@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b0c10">
+<title>Реклама · CRM</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230b0c10'/><rect x='6' y='7' width='6' height='18' rx='3' fill='%237c8cff'/><rect x='13' y='7' width='6' height='12' rx='3' fill='%237c8cff' opacity='.7'/><rect x='20' y='7' width='6' height='15' rx='3' fill='%237c8cff' opacity='.45'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0c10; --bg2:#101218; --col:#12141a; --card:#191c24; --card-h:#1e212b;
+  --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#eceef4; --muted:#8b90a0; --muted2:#5f6472;
+  --accent:#7c8cff; --accent-soft:rgba(124,140,255,.14); --accent-line:rgba(124,140,255,.45);
+  --danger:#ff6b7a; --ok:#5fd39a; --warn:#f0b85a;
+  --r:16px; --r-lg:18px;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 6px 18px rgba(0,0,0,.28);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+::-webkit-scrollbar{height:8px;width:8px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- lock screen ---------- */
+.lock{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(900px 500px at 50% -10%, rgba(124,140,255,.16), transparent 60%), var(--bg);z-index:50}
+.lock-card{width:100%;max-width:360px;background:var(--col);border:1px solid var(--line);border-radius:22px;padding:28px 24px;box-shadow:var(--shadow-lg)}
+.logo{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.logo svg{width:24px;height:24px}
+.lock h1{font-size:20px;margin:0 0 4px;font-weight:600;letter-spacing:-.01em}
+.lock p{margin:0 0 20px;color:var(--muted);font-size:13px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12px;color:var(--muted);font-weight:500}
+.input{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .15s, box-shadow .15s}
+.input:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+textarea.input{resize:vertical;min-height:84px}
+.check{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;margin:2px 0 18px;user-select:none;cursor:pointer}
+.check input{appearance:none;width:18px;height:18px;border-radius:6px;border:1px solid var(--line2);background:var(--bg2);display:grid;place-content:center;margin:0;cursor:pointer}
+.check input:checked{background:var(--accent);border-color:var(--accent)}
+.check input:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:12px;padding:10px 14px;font-weight:500;font-size:13.5px;background:rgba(255,255,255,.06);border:1px solid var(--line);transition:background .15s, transform .05s, border-color .15s;white-space:nowrap}
+.btn:hover{background:rgba(255,255,255,.1)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(124,140,255,.28)}
+.btn.primary:hover{background:#8b99ff}
+.btn.primary:disabled{opacity:.6;cursor:default}
+.btn.danger{color:var(--danger)}
+.btn.danger:hover{background:rgba(255,107,122,.12)}
+.btn.block{width:100%}
+.btn.sm{padding:7px 10px;font-size:12.5px;border-radius:10px}
+.btn.icon{width:38px;height:38px;padding:0;border-radius:12px}
+.btn svg{width:17px;height:17px;flex:none}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin-top:10px;text-align:center}
+.hint{color:var(--muted2);font-size:12px;margin-top:14px;text-align:center}
+
+/* ---------- app ---------- */
+.app{display:flex;flex-direction:column;height:100%}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px 10px;flex:none}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand .logo{width:36px;height:36px;margin:0;border-radius:12px}
+.brand .logo svg{width:20px;height:20px}
+.brand h1{font-size:17px;margin:0;font-weight:600;letter-spacing:-.01em}
+.brand .sub{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--muted2);flex:none}
+.status.ok i{background:var(--ok)}
+.status.local i{background:var(--warn)}
+.status.busy i{background:var(--accent);animation:pulse 1s infinite}
+.status.err i{background:var(--danger)}
+@keyframes pulse{50%{opacity:.3}}
+.banner{margin:0 18px 8px;padding:9px 14px;border-radius:12px;font-size:12.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.banner.warn{background:rgba(240,184,90,.1);border:1px solid rgba(240,184,90,.25);color:#f3cd8c}
+.banner.err{background:rgba(255,107,122,.1);border:1px solid rgba(255,107,122,.25);color:#ff9aa5}
+.banner .btn{margin-left:auto}
+
+.board{flex:1;display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;padding:4px 18px 16px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.col{flex:0 0 300px;display:flex;flex-direction:column;background:var(--col);border:1px solid var(--line);border-radius:var(--r-lg);min-height:0;scroll-snap-align:start;transition:border-color .15s, background .15s}
+.col.over{border-color:var(--accent-line);background:#141724}
+.col.muted{opacity:.78}
+.col-h{display:flex;align-items:center;gap:8px;padding:13px 12px 10px 14px;flex:none}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;box-shadow:0 0 0 3px color-mix(in srgb, currentColor 0%, transparent)}
+.col-name{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:11.5px;color:var(--muted);background:rgba(255,255,255,.05);border-radius:999px;padding:2px 8px;font-weight:500;white-space:nowrap}
+.col-sum{margin-left:auto;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;font-weight:500}
+.add{width:28px;height:28px;border-radius:9px;display:grid;place-content:center;color:var(--muted);background:rgba(255,255,255,.04)}
+.add:hover{color:var(--text);background:var(--accent-soft)}
+.add svg{width:15px;height:15px}
+.col-b{flex:1;overflow-y:auto;padding:2px 8px 10px;display:flex;flex-direction:column;gap:8px;min-height:60px}
+.empty{border:1px dashed var(--line2);border-radius:14px;color:var(--muted2);font-size:12.5px;text-align:center;padding:18px 10px;margin:2px 0}
+
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 11px;box-shadow:var(--shadow);cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s, border-color .15s, transform .15s}
+.card:hover{background:var(--card-h);border-color:var(--line2)}
+.card.dragging{opacity:.35}
+.card-top{display:flex;align-items:flex-start;gap:8px}
+.card-brand{font-weight:600;font-size:14px;letter-spacing:-.005em;word-break:break-word;flex:1}
+.grip{color:var(--muted2);width:22px;height:22px;display:grid;place-content:center;border-radius:7px;margin:-3px -5px 0 0;cursor:grab;touch-action:none;flex:none}
+.grip:hover{color:var(--muted);background:rgba(255,255,255,.05)}
+.grip svg{width:14px;height:14px;pointer-events:none}
+.card-contact{font-size:12.5px;color:var(--muted);margin-top:2px;word-break:break-all}
+.card-contact a{color:#a9b4ff;text-decoration:none}
+.card-contact a:hover{text-decoration:underline}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.05);color:#c3c7d3;font-weight:500;white-space:nowrap}
+.tag.money{background:rgba(95,211,154,.12);color:#8fe3b8;font-variant-numeric:tabular-nums}
+.tag.date{background:var(--accent-soft);color:#b3bcff}
+.tag.link a{color:#b3bcff;text-decoration:none}
+.card-notes{margin-top:8px;font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.col.muted .card{background:#16181e}
+
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:rotate(2deg) scale(1.02);box-shadow:var(--shadow-lg);opacity:.95;border-color:var(--accent-line)}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:rgba(4,5,8,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:60;animation:fade .15s ease}
+@keyframes fade{from{opacity:0}}
+.modal{width:100%;max-width:520px;max-height:calc(100dvh - 32px);overflow-y:auto;background:#14161d;border:1px solid var(--line2);border-radius:22px;box-shadow:var(--shadow-lg);padding:20px 20px 18px;animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}
+.modal-h{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.modal-h h2{font-size:17px;margin:0;font-weight:600;flex:1;letter-spacing:-.01em}
+.x{width:32px;height:32px;border-radius:10px;display:grid;place-content:center;color:var(--muted)}
+.x:hover{background:rgba(255,255,255,.06);color:var(--text)}
+.x svg{width:16px;height:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.stages{display:flex;flex-wrap:wrap;gap:6px}
+.stage-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;border:1px solid var(--line2);background:var(--bg2);font-size:12.5px;color:var(--muted);transition:all .15s}
+.stage-pill i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.8}
+.stage-pill.on{color:var(--text);border-color:var(--accent-line);background:var(--accent-soft)}
+.modal-f{display:flex;align-items:center;gap:8px;margin-top:6px}
+.hist{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.hist h3{font-size:12px;color:var(--muted);margin:0 0 8px;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.hist ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hist li{display:flex;gap:9px;align-items:center;font-size:12.5px;color:#c3c7d3}
+.hist li time{color:var(--muted2);font-variant-numeric:tabular-nums;min-width:92px}
+.hist li i{width:6px;height:6px;border-radius:50%;flex:none}
+.sep{height:1px;background:var(--line);margin:16px 0}
+.small{font-size:12px;color:var(--muted);margin:6px 0 0}
+.small a{color:#a9b4ff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:rgba(255,255,255,.06);padding:1px 6px;border-radius:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1d2029;border:1px solid var(--line2);padding:10px 16px;border-radius:14px;box-shadow:var(--shadow-lg);font-size:13px;z-index:120;animation:pop .18s ease;max-width:calc(100vw - 32px)}
+
+@media (max-width:720px){
+  .top{padding:12px 12px 8px;gap:8px}
+  .board{padding:4px 12px 12px;gap:10px}
+  .col{flex-basis:84vw;max-width:340px}
+  .banner{margin:0 12px 8px}
+  .status .lbl{display:none}
+  .status{padding:8px}
+  .brand .sub{display:none}
+  .grid2{grid-template-columns:1fr}
+  .overlay{padding:0;align-items:flex-end}
+  .modal{max-width:none;border-radius:22px 22px 0 0;max-height:92dvh;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .hide-m{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockForm" autocomplete="on">
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="11" rx="3.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>Реклама · CRM</h1>
+    <p>Введи пароль, чтобы открыть доску сделок.</p>
+    <div class="field">
+      <label for="pw">Пароль</label>
+      <input class="input" id="pw" name="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    </div>
+    <label class="check"><input type="checkbox" id="remember" checked> Запомнить на этом устройстве</label>
+    <button class="btn primary block" id="unlockBtn" type="submit">Открыть</button>
+    <div class="err" id="lockErr"></div>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <header class="top">
+    <div class="brand">
+      <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#9aa6ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="2"/><rect x="9.5" y="4" width="5" height="10" rx="2"/><rect x="16" y="4" width="5" height="13" rx="2"/></svg></div>
+      <div>
+        <h1>Реклама</h1>
+        <div class="sub" id="summary"></div>
+      </div>
+    </div>
+    <div class="spacer"></div>
+    <div class="status" id="status"><i></i><span class="lbl" id="statusText"></span></div>
+    <button class="btn icon" id="refreshBtn" title="Обновить с GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+    <button class="btn icon" id="settingsBtn" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+  </header>
+  <div class="banner warn" id="localBanner" hidden>
+    <span>Изменения хранятся только в этом браузере. Чтобы они сохранялись на GitHub и были видны везде, добавь токен в настройках.</span>
+    <button class="btn sm" id="bannerSettings">Настройки</button>
+  </div>
+  <div class="banner err" id="errBanner" hidden><span id="errText"></span></div>
+  <main class="board" id="board"></main>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ======================= config ======================= */
+const REPO = { owner: 'monkeyteamvip', repo: 'ad-crm', branch: 'main', path: 'data.enc.json' };
+// Названия колонок можно менять здесь (id не менять - по ним хранятся сделки).
+const STAGES = [
+  { id: 'lead',    name: 'Заявка поступила',  color: '#7c8cff' },
+  { id: 'budget',  name: 'Бюджет согласован', color: '#f0b85a' },
+  { id: 'paid',    name: 'Оплачено',          color: '#5fd39a' },
+  { id: 'posted',  name: 'Пост размещён',     color: '#4fc3f7' },
+  { id: 'archive', name: 'Отказ/архив',       color: '#6b7080', muted: true },
+];
+const FORMATS = ['пост', 'квота', 'репост', 'статья', 'коммент', 'пакет'];
+const LS = { key: 'adcrm.key', local: 'adcrm.local', token: 'adcrm.token' };
+const API = 'https://api.github.com';
+
+/* ======================= utils ======================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64e = (buf) => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const b64d = (s) => { const bin = atob(String(s).replace(/\s+/g, '')); const b = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) b[i] = bin.charCodeAt(i); return b; };
+const utf8ToB64 = (str) => b64e(enc.encode(str));
+const b64ToUtf8 = (s) => dec.decode(b64d(s));
+const nowIso = () => new Date().toISOString().replace(/\.\d{3}Z$/, 'Z');
+const uid = () => 'c_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const stageById = (id) => STAGES.find((s) => s.id === id) || STAGES[0];
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+function fmtMoney(n) {
+  n = Number(n) || 0;
+  return '$' + n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+}
+function fmtDate(d) { // YYYY-MM-DD -> DD.MM
+  if (!d) return '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
+  return m ? m[3] + '.' + m[2] + (m[1] !== String(new Date().getFullYear()) ? '.' + m[1] : '') : d;
+}
+function fmtTs(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d)) return iso;
+  return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+}
+function safeUrl(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (/^https?:\/\//i.test(u)) return u;
+  if (/^[\w.-]+\.[a-z]{2,}(\/|$)/i.test(u)) return 'https://' + u;
+  return '';
+}
+let toastTimer;
+function toast(msg) {
+  let t = $('.toast'); if (t) t.remove();
+  t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 2600);
+}
+
+/* ======================= crypto ======================= */
+async function deriveBits(pass, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter }, base, 256);
+}
+async function importAes(raw) {
+  return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, true, ['encrypt', 'decrypt']);
+}
+async function decryptEnvelope(envelope, key) {
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64d(envelope.iv) }, key, b64d(envelope.ct));
+  return JSON.parse(dec.decode(pt));
+}
+async function encryptData(data, key, kdf) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, enc.encode(JSON.stringify(data)));
+  return { v: 1, kdf: 'PBKDF2-SHA256', iter: kdf.iter, salt: kdf.salt, iv: b64e(iv), ct: b64e(ct) };
+}
+
+/* ======================= data model ======================= */
+function emptyData() { return { v: 1, updatedAt: nowIso(), cards: [], deleted: {} }; }
+function normalize(d) {
+  d = d && typeof d === 'object' ? d : emptyData();
+  if (!Array.isArray(d.cards)) d.cards = [];
+  if (!d.deleted || typeof d.deleted !== 'object' || Array.isArray(d.deleted)) d.deleted = {};
+  d.cards = d.cards.filter((c) => c && c.id).map((c) => {
+    c.stage = STAGES.some((s) => s.id === c.stage) ? c.stage : STAGES[0].id;
+    c.history = Array.isArray(c.history) ? c.history : [];
+    c.updatedAt = c.updatedAt || c.createdAt || nowIso();
+    return c;
+  });
+  // drop cards that were deleted later elsewhere
+  d.cards = d.cards.filter((c) => !(d.deleted[c.id] && d.deleted[c.id] >= c.updatedAt));
+  return d;
+}
+// merge two boards: per card the newer updatedAt wins; deletions win if newer than the card
+function mergeData(a, b) {
+  a = normalize(clone(a)); b = normalize(clone(b));
+  const deleted = Object.assign({}, a.deleted);
+  for (const [id, t] of Object.entries(b.deleted)) if (!deleted[id] || t > deleted[id]) deleted[id] = t;
+  const map = new Map();
+  for (const c of a.cards.concat(b.cards)) {
+    const prev = map.get(c.id);
+    if (!prev || (c.updatedAt || '') >= (prev.updatedAt || '')) map.set(c.id, c);
+  }
+  const cards = [...map.values()].filter((c) => !(deleted[c.id] && deleted[c.id] >= c.updatedAt));
+  cards.sort((x, y) => String(x.createdAt || '').localeCompare(String(y.createdAt || '')));
+  return { v: 1, updatedAt: nowIso(), cards, deleted };
+}
+
+/* ======================= state ======================= */
+const S = {
+  key: null, keyRaw: null, kdf: null,
+  data: emptyData(),
+  remoteEnvText: null, remoteSha: null,
+  dirty: false, base: null, // base = remote data at the moment local edits started
+  token: lsGet(LS.token) || '',
+  saving: false, saveAgain: false, saveTimer: null,
+  status: 'ok', statusText: '',
+};
+
+/* ======================= github ======================= */
+function ghHeaders(auth) {
+  const h = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+  if (auth && S.token) h.Authorization = 'Bearer ' + S.token;
+  return h;
+}
+async function ghGetFile() {
+  const url = API + '/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + REPO.path + '?ref=' + REPO.branch + '&t=' + Date.now();
+  const r = await fetch(url, { headers: ghHeaders(true), cache: 'no-store' });
+  if (r.status === 404 && !S.token) {
+    // unauthenticated API can be rate-limited; fall back to the Pages copy
+    return ghGetStatic();
+  }
+  if (r.status === 401) throw new Error('Токен GitHub недействителен или истёк');
+  if (!r.ok) {
+    if (!S.token) return ghGetStatic();
+    throw new Error('GitHub ответил ' + r.status);
+  }
+  const j = await r.json();
+  return { text: b64ToUtf8(j.content), sha: j.sha };
+}
+async function ghGetStatic() {
+  const r = await fetch(REPO.path + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('Не удалось загрузить данные (' + r.status + ')');
+  return { text: await r.text(), sha: null };
+}
+async function ghPutFile(text, sha, message) {
+  const body = { message, content: utf8ToB64(text), branch: REPO.branch };
+  if (sha) body.sha = sha;
+  const r = await fetch(API + '/repos/' + REPO.owner + '/' + REPO.repo + '/contents/' + REPO.path, {
+    method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders(true)), body: JSON.stringify(body),
+  });
+  if (r.status === 409 || r.status === 422) { const e = new Error('conflict'); e.conflict = true; throw e; }
+  if (r.status === 401) throw new Error('Токен GitHub недействителен или истёк');
+  if (r.status === 403 || r.status === 404) throw new Error('У токена нет права записи Contents в ' + REPO.repo);
+  if (!r.ok) throw new Error('GitHub ответил ' + r.status);
+  const j = await r.json();
+  return j.content && j.content.sha;
+}
+
+/* ======================= persistence ======================= */
+function persistLocal() {
+  if (S.dirty) lsSet(LS.local, JSON.stringify({ data: S.data, base: S.base, at: nowIso() }));
+  else lsDel(LS.local);
+}
+function setStatus(kind, text) {
+  S.status = kind; S.statusText = text;
+  const el = $('#status'); el.className = 'status ' + kind; $('#statusText').textContent = text;
+}
+function refreshStatus() {
+  $('#localBanner').hidden = !!S.token;
+  if (S.saving) return setStatus('busy', 'Сохраняю…');
+  if (!S.token) return setStatus('local', S.dirty ? 'Только локально' : 'Без синхронизации');
+  if (S.dirty) return setStatus('busy', 'Ждёт сохранения');
+  setStatus('ok', 'Сохранено на GitHub');
+}
+function showErr(msg) { const b = $('#errBanner'); $('#errText').textContent = msg || ''; b.hidden = !msg; }
+
+function changed() {
+  S.dirty = true;
+  if (!S.base) S.base = S.remoteData ? clone(S.remoteData) : emptyData();
+  S.data.updatedAt = nowIso();
+  persistLocal();
+  render();
+  refreshStatus();
+  scheduleSave();
+}
+function scheduleSave(delay) {
+  if (!S.token) return;
+  clearTimeout(S.saveTimer);
+  S.saveTimer = setTimeout(save, delay == null ? 900 : delay);
+}
+
+async function save() {
+  if (!S.token || !S.dirty) return;
+  if (S.saving) { S.saveAgain = true; return; }
+  S.saving = true; refreshStatus(); showErr('');
+  try {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const remote = await ghGetFile();
+      let remoteData;
+      try { remoteData = normalize(await decryptEnvelope(JSON.parse(remote.text), S.key)); }
+      catch (e) { throw new Error('Не удалось расшифровать данные на GitHub'); }
+      S.remoteSha = remote.sha; S.remoteEnvText = remote.text; S.remoteData = remoteData;
+      // if remote moved on since our edits began, merge remote changes with ours
+      const merged = S.base && JSON.stringify(remoteData) !== JSON.stringify(normalize(clone(S.base)))
+        ? mergeData(remoteData, S.data) : normalize(clone(S.data));
+      merged.updatedAt = nowIso();
+      const envelope = await encryptData(merged, S.key, S.kdf);
+      const text = JSON.stringify(envelope, null, 2) + '\n';
+      try {
+        const sha = await ghPutFile(text, remote.sha, 'crm: update deals');
+        S.data = merged; S.remoteData = clone(merged); S.remoteEnvText = text; S.remoteSha = sha || null;
+        S.dirty = false; S.base = null; persistLocal();
+        render();
+        break;
+      } catch (e) {
+        if (e.conflict && attempt < 3) { await new Promise((r) => setTimeout(r, 400 + Math.random() * 600)); continue; }
+        throw e;
+      }
+    }
+  } catch (e) {
+    showErr('Не сохранилось на GitHub: ' + (e && e.message ? e.message : e) + '. Изменения пока лежат в этом браузере.');
+    setStatus('err', 'Ошибка сохранения');
+  } finally {
+    S.saving = false;
+    if (S.saveAgain) { S.saveAgain = false; scheduleSave(300); }
+    if (S.status !== 'err') refreshStatus(); else $('#localBanner').hidden = !!S.token;
+  }
+}
+
+async function pullRemote(manual) {
+  try {
+    const remote = S.token ? await ghGetFile() : await ghGetStatic();
+    if (remote.text === S.remoteEnvText) { if (manual) toast('Уже актуально'); return; }
+    const data = normalize(await decryptEnvelope(JSON.parse(remote.text), S.key));
+    S.remoteEnvText = remote.text; S.remoteSha = remote.sha; S.remoteData = clone(data);
+    if (S.dirty) {
+      S.data = mergeData(data, S.data); S.base = clone(data); persistLocal();
+    } else {
+      S.data = data;
+    }
+    render(); refreshStatus();
+    if (manual) toast('Обновлено');
+    if (S.dirty) scheduleSave();
+  } catch (e) {
+    if (manual) toast('Не удалось обновить: ' + (e.message || e));
+  }
+}
+
+/* ======================= unlock ======================= */
+async function loadEnvelope() {
+  const remote = await ghGetStatic();
+  S.remoteEnvText = remote.text;
+  return JSON.parse(remote.text);
+}
+async function tryRemembered() {
+  const raw = lsGet(LS.key);
+  if (!raw) return false;
+  try {
+    const saved = JSON.parse(raw);
+    const envelope = await loadEnvelope();
+    if (saved.salt !== envelope.salt || saved.iter !== envelope.iter) { lsDel(LS.key); return false; }
+    const key = await importAes(b64d(saved.key));
+    const data = normalize(await decryptEnvelope(envelope, key));
+    S.key = key; S.keyRaw = saved.key; S.kdf = { salt: envelope.salt, iter: envelope.iter };
+    await start(data);
+    return true;
+  } catch (e) { lsDel(LS.key); return false; }
+}
+async function unlockWithPassword(pass, remember) {
+  const envelope = S.pendingEnvelope || await loadEnvelope();
+  const iter = Number(envelope.iter) || 250000;
+  const bits = await deriveBits(pass, b64d(envelope.salt), iter);
+  const key = await importAes(bits);
+  const data = normalize(await decryptEnvelope(envelope, key));
+  S.key = key; S.keyRaw = b64e(bits); S.kdf = { salt: envelope.salt, iter };
+  if (remember) lsSet(LS.key, JSON.stringify({ key: S.keyRaw, salt: envelope.salt, iter }));
+  else lsDel(LS.key);
+  await start(data);
+}
+async function start(remoteData) {
+  S.remoteData = clone(remoteData);
+  S.data = remoteData;
+  const local = lsGet(LS.local);
+  if (local) {
+    try {
+      const l = JSON.parse(local);
+      if (l && l.data) {
+        S.base = l.base ? normalize(l.base) : clone(remoteData);
+        S.data = JSON.stringify(S.base) !== JSON.stringify(normalize(clone(remoteData))) ? mergeData(remoteData, l.data) : normalize(l.data);
+        S.dirty = true;
+      }
+    } catch (e) { lsDel(LS.local); }
+  }
+  $('#lock').hidden = true;
+  $('#app').hidden = false;
+  render();
+  refreshStatus();
+  if (S.token) {
+    await pullRemote(false);
+    if (S.dirty) scheduleSave(200);
+  }
+  clearInterval(start.poll);
+  start.poll = setInterval(() => { if (document.visibilityState === 'visible' && !S.saving && !drag.active) pullRemote(false); }, 60000);
+}
+
+$('#lockForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = $('#unlockBtn'); const err = $('#lockErr');
+  const pass = $('#pw').value;
+  if (!pass) return;
+  btn.disabled = true; btn.textContent = 'Проверяю…'; err.textContent = '';
+  try {
+    await unlockWithPassword(pass, $('#remember').checked);
+  } catch (ex) {
+    err.textContent = (ex && ex.message && /загрузить/.test(ex.message)) ? ex.message : 'Неверный пароль';
+    $('#pw').select();
+  } finally { btn.disabled = false; btn.textContent = 'Открыть'; }
+});
+
+/* ======================= render ======================= */
+const ICON_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const ICON_GRIP = '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>';
+
+function contactHtml(c) {
+  const v = String(c || '').trim();
+  if (!v) return '';
+  const url = safeUrl(v);
+  if (url) return '<a href="' + esc(url) + '" target="_blank" rel="noopener" data-link>' + esc(v.replace(/^https?:\/\//, '')) + '</a>';
+  if (/^@[\w.]+$/.test(v)) return '<a href="https://x.com/' + esc(v.slice(1)) + '" target="_blank" rel="noopener" data-link>' + esc(v) + '</a>';
+  if (/^[\w.]+$/.test(v) && !/\s/.test(v)) return '<a href="https://x.com/' + esc(v) + '" target="_blank" rel="noopener" data-link>@' + esc(v) + '</a>';
+  return esc(v);
+}
+
+function cardHtml(c) {
+  const tags = [];
+  if (c.format) tags.push('<span class="tag">' + esc(c.format) + '</span>');
+  if (c.budget !== '' && c.budget != null) tags.push('<span class="tag money">' + esc(fmtMoney(c.budget)) + '</span>');
+  if (c.postDate) tags.push('<span class="tag date">' + esc(fmtDate(c.postDate)) + '</span>');
+  const pu = safeUrl(c.postUrl);
+  if (pu) tags.push('<span class="tag link"><a href="' + esc(pu) + '" target="_blank" rel="noopener" data-link>пост ↗</a></span>');
+  return '<article class="card" data-id="' + esc(c.id) + '" tabindex="0">' +
+    '<div class="card-top"><div class="card-brand">' + esc(c.brand || 'Без названия') + '</div>' +
+    '<div class="grip" data-grip title="Перетащить">' + ICON_GRIP + '</div></div>' +
+    (c.contact ? '<div class="card-contact">' + contactHtml(c.contact) + '</div>' : '') +
+    (tags.length ? '<div class="tags">' + tags.join('') + '</div>' : '') +
+    (c.notes ? '<div class="card-notes">' + esc(c.notes) + '</div>' : '') +
+    '</article>';
+}
+
+function render() {
+  const board = $('#board');
+  const scroll = board.scrollLeft;
+  const byStage = {};
+  STAGES.forEach((s) => (byStage[s.id] = []));
+  S.data.cards.forEach((c) => byStage[stageById(c.stage).id].push(c));
+  board.innerHTML = STAGES.map((s) => {
+    const cards = byStage[s.id];
+    const sum = cards.reduce((a, c) => a + (Number(c.budget) || 0), 0);
+    return '<section class="col' + (s.muted ? ' muted' : '') + '" data-stage="' + s.id + '">' +
+      '<div class="col-h"><span class="dot" style="background:' + s.color + '"></span>' +
+      '<span class="col-name">' + esc(s.name) + '</span><span class="pill">' + cards.length + '</span>' +
+      '<span class="col-sum">' + esc(fmtMoney(sum)) + '</span>' +
+      '<button class="add" data-add="' + s.id + '" title="Добавить сделку">' + ICON_PLUS + '</button></div>' +
+      '<div class="col-b">' + (cards.length ? cards.map(cardHtml).join('') : '<div class="empty">Пока пусто</div>') + '</div>' +
+      '</section>';
+  }).join('');
+  board.scrollLeft = scroll;
+  const active = S.data.cards.filter((c) => c.stage !== 'archive');
+  const total = active.reduce((a, c) => a + (Number(c.budget) || 0), 0);
+  $('#summary').textContent = active.length + ' ' + plural(active.length, 'сделка', 'сделки', 'сделок') + ' · ' + fmtMoney(total);
+}
+function plural(n, a, b, c) { const m10 = n % 10, m100 = n % 100; if (m10 === 1 && m100 !== 11) return a; if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return b; return c; }
+
+/* ======================= card modal ======================= */
+let editing = null; // {id|null, stage}
+function openCard(id, stage) {
+  const c = id ? S.data.cards.find((x) => x.id === id) : null;
+  editing = { id: c ? c.id : null, stage: c ? c.stage : (stage || STAGES[0].id) };
+  const v = c || { brand: '', contact: '', format: 'пост', budget: '', postDate: '', postUrl: '', notes: '', history: [] };
+  const ov = document.createElement('div');
+  ov.className = 'overlay'; ov.id = 'cardModal';
+  ov.innerHTML = '<form class="modal" id="cardForm">' +
+    '<div class="modal-h"><h2>' + (c ? 'Сделка' : 'Новая сделка') + '</h2><button type="button" class="x" data-close>' + xIcon() + '</button></div>' +
+    '<div class="field"><label>Этап</label><div class="stages" id="stagePick">' + STAGES.map((s) => '<button type="button" class="stage-pill' + (s.id === editing.stage ? ' on' : '') + '" data-stage="' + s.id + '"><i style="color:' + s.color + '"></i>' + esc(s.name) + '</button>').join('') + '</div></div>' +
+    '<div class="field"><label for="f_brand">Бренд / клиент</label><input class="input" id="f_brand" value="' + esc(v.brand) + '" placeholder="Например, Acme AI" autocomplete="off"></div>' +
+    '<div class="field"><label for="f_contact">Контакт (@handle или ссылка)</label><input class="input" id="f_contact" value="' + esc(v.contact) + '" placeholder="@brand" autocapitalize="off" autocomplete="off"></div>' +
+    '<div class="grid2">' +
+      '<div class="field"><label for="f_format">Формат</label><select class="input" id="f_format">' + FORMATS.map((f) => '<option' + (f === v.format ? ' selected' : '') + '>' + f + '</option>').join('') + (v.format && !FORMATS.includes(v.format) ? '<option selected>' + esc(v.format) + '</option>' : '') + '</select></div>' +
+      '<div class="field"><label for="f_budget">Бюджет, $</label><input class="input" id="f_budget" type="number" inputmode="decimal" min="0" step="0.01" value="' + esc(v.budget) + '" placeholder="180"></div>' +
+    '</div>' +
+    '<div class="grid2">' +
+      '<div class="field"><label for="f_date">Дата поста</label><input class="input" id="f_date" type="date" value="' + esc(v.postDate) + '"></div>' +
+      '<div class="field"><label for="f_url">Ссылка на пост</label><input class="input" id="f_url" type="url" inputmode="url" value="' + esc(v.postUrl) + '" placeholder="https://x.com/…" autocapitalize="off"></div>' +
+    '</div>' +
+    '<div class="field"><label for="f_notes">Заметки</label><textarea class="input" id="f_notes" placeholder="Детали, договорённости…">' + esc(v.notes) + '</textarea></div>' +
+    (c && c.history && c.history.length ? '<div class="hist"><h3>История</h3><ul>' + c.history.slice().reverse().map((h) => {
+        const st = stageById(h.to);
+        const txt = h.from ? esc(stageById(h.from).name) + ' → ' + esc(st.name) : 'Создана · ' + esc(st.name);
+        return '<li><time>' + esc(fmtTs(h.at)) + '</time><i style="background:' + st.color + '"></i><span>' + txt + '</span></li>';
+      }).join('') + '</ul></div>' : '') +
+    '<div class="modal-f" style="margin-top:18px">' + (c ? '<button type="button" class="btn danger" id="deleteBtn">Удалить</button>' : '') +
+      '<span class="spacer"></span><button type="button" class="btn" data-close>Отмена</button><button type="submit" class="btn primary">Сохранить</button></div>' +
+    '</form>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-close]')) closeModal(ov); });
+  $('#stagePick', ov).addEventListener('click', (e) => {
+    const b = e.target.closest('[data-stage]'); if (!b) return;
+    editing.stage = b.dataset.stage;
+    ov.querySelectorAll('.stage-pill').forEach((p) => p.classList.toggle('on', p === b));
+  });
+  $('#cardForm', ov).addEventListener('submit', (e) => { e.preventDefault(); submitCard(ov); });
+  const del = $('#deleteBtn', ov);
+  if (del) del.addEventListener('click', () => {
+    if (del.dataset.sure) { deleteCard(editing.id); closeModal(ov); return; }
+    del.dataset.sure = '1'; del.textContent = 'Точно удалить?';
+  });
+  setTimeout(() => { if (window.innerWidth > 720) $('#f_brand', ov).focus(); }, 50);
+}
+function xIcon() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'; }
+function closeModal(ov) { if (ov) ov.remove(); }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const ov = document.querySelector('.overlay'); if (ov) ov.remove(); } });
+
+function submitCard(ov) {
+  const budgetRaw = $('#f_budget', ov).value.trim().replace(',', '.');
+  const fields = {
+    brand: $('#f_brand', ov).value.trim(),
+    contact: $('#f_contact', ov).value.trim(),
+    format: $('#f_format', ov).value,
+    budget: budgetRaw === '' ? '' : Number(budgetRaw),
+    postDate: $('#f_date', ov).value,
+    postUrl: $('#f_url', ov).value.trim(),
+    notes: $('#f_notes', ov).value.trim(),
+  };
+  if (!fields.brand && !fields.contact) { $('#f_brand', ov).focus(); toast('Укажи бренд или контакт'); return; }
+  const t = nowIso();
+  if (editing.id) {
+    const c = S.data.cards.find((x) => x.id === editing.id);
+    if (!c) { closeModal(ov); return; }
+    const moved = c.stage !== editing.stage;
+    const diff = Object.keys(fields).some((k) => String(c[k] == null ? '' : c[k]) !== String(fields[k]));
+    if (!moved && !diff) { closeModal(ov); return; }
+    Object.assign(c, fields);
+    if (moved) { c.history.push({ at: t, from: c.stage, to: editing.stage }); c.stage = editing.stage; }
+    c.updatedAt = t;
+  } else {
+    S.data.cards.push(Object.assign({ id: uid(), stage: editing.stage, createdAt: t, updatedAt: t, history: [{ at: t, from: null, to: editing.stage }] }, fields));
+  }
+  closeModal(ov);
+  changed();
+}
+function deleteCard(id) {
+  const i = S.data.cards.findIndex((c) => c.id === id);
+  if (i < 0) return;
+  S.data.cards.splice(i, 1);
+  S.data.deleted[id] = nowIso();
+  changed();
+  toast('Сделка удалена');
+}
+function moveCard(id, stage) {
+  const c = S.data.cards.find((x) => x.id === id);
+  if (!c || c.stage === stage) return false;
+  const t = nowIso();
+  c.history.push({ at: t, from: c.stage, to: stage });
+  c.stage = stage; c.updatedAt = t;
+  changed();
+  return true;
+}
+
+/* board clicks */
+$('#board').addEventListener('click', (e) => {
+  if (drag.suppressClick) { drag.suppressClick = false; return; }
+  const add = e.target.closest('[data-add]');
+  if (add) return openCard(null, add.dataset.add);
+  if (e.target.closest('[data-link]')) return;
+  const card = e.target.closest('.card');
+  if (card) openCard(card.dataset.id);
+});
+$('#board').addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('card')) { e.preventDefault(); openCard(e.target.dataset.id); }
+});
+
+/* ======================= drag & drop (mouse + touch) ======================= */
+const drag = { active: false, pending: null, id: null, ghost: null, card: null, over: null, sx: 0, sy: 0, ox: 0, oy: 0, timer: null, suppressClick: false, raf: null, px: 0, py: 0 };
+const board = $('#board');
+
+board.addEventListener('pointerdown', (e) => {
+  const card = e.target.closest('.card');
+  if (!card || e.target.closest('[data-link]')) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const onGrip = !!e.target.closest('[data-grip]');
+  drag.pending = { card, id: card.dataset.id, pointerId: e.pointerId, type: e.pointerType, onGrip, x: e.clientX, y: e.clientY };
+  drag.sx = e.clientX; drag.sy = e.clientY;
+  if (e.pointerType !== 'mouse' && onGrip) { e.preventDefault(); beginDrag(e.clientX, e.clientY); return; }
+  if (e.pointerType !== 'mouse') {
+    clearTimeout(drag.timer);
+    drag.timer = setTimeout(() => { if (drag.pending) beginDrag(drag.sx, drag.sy); }, 260);
+  }
+});
+document.addEventListener('pointermove', (e) => {
+  if (drag.active && e.pointerId === drag.pid) {
+    e.preventDefault();
+    drag.px = e.clientX; drag.py = e.clientY;
+    moveGhost();
+    return;
+  }
+  if (!drag.pending || e.pointerId !== drag.pending.pointerId) return;
+  const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+  const dist = Math.hypot(dx, dy);
+  if (drag.pending.type === 'mouse') {
+    if (dist > 5) beginDrag(drag.sx, drag.sy), (drag.px = e.clientX, drag.py = e.clientY, moveGhost());
+  } else if (dist > 8) { // finger moved before hold -> scrolling
+    clearTimeout(drag.timer); drag.pending = null;
+  }
+}, { passive: false });
+function endPointer(e) {
+  clearTimeout(drag.timer);
+  if (drag.active && e.pointerId === drag.pid) { finishDrag(e.type !== 'pointercancel'); return; }
+  drag.pending = null;
+}
+document.addEventListener('pointerup', endPointer);
+document.addEventListener('pointercancel', endPointer);
+document.addEventListener('touchmove', (e) => { if (drag.active) e.preventDefault(); }, { passive: false });
+document.addEventListener('contextmenu', (e) => { if (drag.active || (drag.pending && drag.pending.type !== 'mouse')) e.preventDefault(); });
+
+function beginDrag(x, y) {
+  const p = drag.pending; if (!p) return;
+  drag.pending = null;
+  drag.active = true; drag.id = p.id; drag.card = p.card; drag.pid = p.pointerId;
+  const r = p.card.getBoundingClientRect();
+  drag.ox = x - r.left; drag.oy = y - r.top;
+  const g = p.card.cloneNode(true);
+  g.classList.add('ghost'); g.style.width = r.width + 'px';
+  document.body.appendChild(g);
+  drag.ghost = g;
+  p.card.classList.add('dragging');
+  drag.px = x; drag.py = y;
+  document.body.style.userSelect = 'none';
+  if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+  moveGhost();
+  autoScroll();
+}
+function moveGhost() {
+  if (!drag.ghost) return;
+  drag.ghost.style.left = (drag.px - drag.ox) + 'px';
+  drag.ghost.style.top = (drag.py - drag.oy) + 'px';
+  const el = document.elementFromPoint(drag.px, drag.py);
+  const col = el && el.closest ? el.closest('.col') : null;
+  if (drag.over && drag.over !== col) drag.over.classList.remove('over');
+  if (col) col.classList.add('over');
+  drag.over = col;
+}
+function autoScroll() {
+  if (!drag.active) return;
+  const r = board.getBoundingClientRect();
+  const edge = 60;
+  let dx = 0;
+  if (drag.px < r.left + edge) dx = -Math.ceil((r.left + edge - drag.px) / 5);
+  else if (drag.px > r.right - edge) dx = Math.ceil((drag.px - (r.right - edge)) / 5);
+  if (dx) { board.scrollLeft += dx; moveGhost(); }
+  const col = drag.over;
+  if (col) {
+    const cb = col.querySelector('.col-b'); const cr = cb.getBoundingClientRect();
+    if (drag.py < cr.top + 40) cb.scrollTop -= 6;
+    else if (drag.py > cr.bottom - 40) cb.scrollTop += 6;
+  }
+  drag.raf = requestAnimationFrame(autoScroll);
+}
+function finishDrag(commit) {
+  cancelAnimationFrame(drag.raf);
+  const id = drag.id, col = drag.over;
+  if (drag.ghost) drag.ghost.remove();
+  if (drag.card) drag.card.classList.remove('dragging');
+  if (col) col.classList.remove('over');
+  document.body.style.userSelect = '';
+  drag.active = false; drag.ghost = null; drag.card = null; drag.over = null;
+  drag.suppressClick = true;
+  setTimeout(() => (drag.suppressClick = false), 350);
+  if (commit && col) moveCard(id, col.dataset.stage);
+}
+
+/* ======================= settings ======================= */
+function download(name, text) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function openSettings() {
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  const remembered = !!lsGet(LS.key);
+  ov.innerHTML = '<div class="modal">' +
+    '<div class="modal-h"><h2>Настройки</h2><button type="button" class="x" data-close>' + xIcon() + '</button></div>' +
+    '<div class="field"><label for="f_token">GitHub-токен для сохранения</label>' +
+      '<input class="input" id="f_token" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(S.token) + '"></div>' +
+    '<p class="small">Fine-grained токен только для репозитория <code>' + esc(REPO.owner + '/' + REPO.repo) + '</code> с правом <b>Contents: Read and write</b>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать токен</a>. Токен хранится только в этом браузере.</p>' +
+    '<div class="row" style="margin-top:10px"><button class="btn primary sm" id="saveToken">Сохранить токен</button>' + (S.token ? '<button class="btn sm" id="clearToken">Убрать токен</button>' : '') + '<span id="tokenMsg" class="small"></span></div>' +
+    '<div class="sep"></div>' +
+    '<div class="row"><button class="btn sm" id="exportBtn">Экспорт JSON</button><button class="btn sm" id="importBtn">Импорт JSON</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>' +
+    '<p class="small">Экспорт скачивает расшифрованные сделки. Импорт заменяет доску содержимым файла.</p>' +
+    '<div class="sep"></div>' +
+    '<div class="row"><button class="btn sm" id="lockBtn">' + (remembered ? 'Забыть пароль и закрыть' : 'Закрыть доску') + '</button>' + (S.dirty && S.token ? '<button class="btn sm" id="syncNow">Сохранить сейчас</button>' : '') + '</div>' +
+    '</div>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (e) => { if (e.target === ov || e.target.closest('[data-close]')) ov.remove(); });
+  $('#saveToken', ov).addEventListener('click', async () => {
+    const t = $('#f_token', ov).value.trim();
+    const msg = $('#tokenMsg', ov);
+    if (!t) { msg.textContent = 'Вставь токен'; return; }
+    msg.textContent = 'Проверяю…';
+    const prev = S.token; S.token = t;
+    try {
+      const f = await ghGetFile();
+      if (!f.sha) throw new Error('нет доступа');
+      lsSet(LS.token, t);
+      msg.textContent = 'Токен сохранён';
+      refreshStatus();
+      if (S.dirty) scheduleSave(100); else pullRemote(false);
+    } catch (e) {
+      S.token = prev;
+      msg.textContent = 'Не подошёл: ' + (e.message || e);
+    }
+  });
+  const ct = $('#clearToken', ov);
+  if (ct) ct.addEventListener('click', () => { S.token = ''; lsDel(LS.token); $('#f_token', ov).value = ''; ct.remove(); refreshStatus(); toast('Токен убран'); });
+  $('#exportBtn', ov).addEventListener('click', () => {
+    const out = { v: 1, exportedAt: nowIso(), stages: STAGES.map((s) => ({ id: s.id, name: s.name })), cards: S.data.cards, deleted: S.data.deleted };
+    download('ad-crm-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(out, null, 2));
+  });
+  $('#importBtn', ov).addEventListener('click', () => $('#importFile', ov).click());
+  $('#importFile', ov).addEventListener('change', async (e) => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      const cards = Array.isArray(j) ? j : j.cards;
+      if (!Array.isArray(cards)) throw new Error('в файле нет списка cards');
+      if (!confirm('Заменить текущую доску (' + S.data.cards.length + ') данными из файла (' + cards.length + ')?')) return;
+      const t = nowIso();
+      const nameToId = {}; STAGES.forEach((s) => (nameToId[s.name.toLowerCase()] = s.id));
+      const next = normalize({ v: 1, updatedAt: t, deleted: Object.assign({}, S.data.deleted, j.deleted || {}), cards: cards.map((c) => Object.assign({}, c, {
+        id: c.id || uid(),
+        stage: STAGES.some((s) => s.id === c.stage) ? c.stage : (nameToId[String(c.stage || '').toLowerCase()] || STAGES[0].id),
+        createdAt: c.createdAt || t, updatedAt: t,
+      })) });
+      // cards missing from import count as deleted
+      const ids = new Set(next.cards.map((c) => c.id));
+      S.data.cards.forEach((c) => { if (!ids.has(c.id)) next.deleted[c.id] = t; });
+      next.cards = next.cards.filter((c) => !(next.deleted[c.id] && next.deleted[c.id] >= c.updatedAt));
+      S.data = next;
+      ov.remove(); changed(); toast('Импортировано: ' + next.cards.length);
+    } catch (ex) { toast('Импорт не удался: ' + (ex.message || ex)); }
+  });
+  $('#lockBtn', ov).addEventListener('click', () => { lsDel(LS.key); location.reload(); });
+  const sn = $('#syncNow', ov);
+  if (sn) sn.addEventListener('click', () => { ov.remove(); save(); });
+}
+$('#settingsBtn').addEventListener('click', openSettings);
+$('#bannerSettings').addEventListener('click', openSettings);
+$('#refreshBtn').addEventListener('click', () => pullRemote(true));
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && S.key && !$('#app').hidden) pullRemote(false); });
+window.addEventListener('online', () => { if (S.dirty && S.token) scheduleSave(100); });
+
+/* ======================= boot ======================= */
+(async function boot() {
+  if (!(window.crypto && crypto.subtle)) {
+    $('#lockErr').textContent = 'Браузер не поддерживает шифрование (нужен https)';
+    return;
+  }
+  await tryRemembered();
+  if (!$('#lock').hidden) setTimeout(() => $('#pw').focus(), 50);
+})();
+
+// for debugging / tests
+window.__crm = { S, STAGES, mergeData, moveCard };
+})();
+<\/script>
+</body>
+</html>
