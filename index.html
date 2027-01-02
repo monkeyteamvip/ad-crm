@@ -650,6 +650,106 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
   .col{flex-basis:87vw}
   .stg-chip .sn{font-size:11px}
 }
+/* ---------- platforms & rates ---------- */
+#platView{padding-top:12px}
+.pv{display:flex;flex-direction:column;gap:16px;max-width:1320px;margin:0 auto;width:100%}
+.pv-top{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(280px,1fr);gap:14px;align-items:stretch}
+.rc{position:relative;overflow:hidden;border-radius:22px;padding:20px 22px 16px;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px}
+.rc::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2) 55%,color-mix(in srgb, var(--accent2) 30%, transparent))}
+.rc::after{content:"";position:absolute;right:-80px;top:-110px;width:280px;height:280px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side, color-mix(in srgb, var(--accent) 14%, transparent), transparent)}
+.rc>*{position:relative;z-index:1}
+.rc-h{display:flex;align-items:flex-start;gap:12px}
+.rc-h h2,.pv-sec h2{font-size:16px;margin:0;font-weight:600;letter-spacing:-.01em}
+.rc-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.rc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rc-item{position:relative;padding:12px 14px 12px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);min-width:0;cursor:pointer;transition:transform .2s var(--ease), border-color .2s, box-shadow .2s;animation:pvin .4s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms)}
+.rc-item:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:var(--shadow-h)}
+.rc-name{font-size:12.5px;color:var(--muted);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-amt{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;line-height:1.1}
+.rc-note{font-size:11.5px;color:var(--muted2);margin-top:4px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-f{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);padding-top:2px}
+.rc-f svg{width:15px;height:15px;flex:none;color:var(--accent)}
+.pv-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 16px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.pk .k{font-size:12px;color:var(--muted);font-weight:500;display:flex;align-items:center;gap:6px}
+.pk .k i{width:7px;height:7px;border-radius:50%;flex:none}
+.pk .v{font-size:24px;font-weight:600;letter-spacing:-.025em;margin-top:3px;font-variant-numeric:tabular-nums}
+.pk .s{font-size:12px;color:var(--muted2);margin-top:1px;line-height:1.35}
+.pk.money .v{color:var(--money)}
+.pk.wide{grid-column:1 / -1}
+.pv-sec{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;margin-top:2px}
+.pv-sec h2{flex:none}
+.pv-sec .btn{flex:none}
+.pv-sec .seg{flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+.pv-sec .seg::-webkit-scrollbar{display:none}
+.pv-sec .seg button{white-space:nowrap;flex:none}
+.pv-sec .seg button{display:inline-flex;align-items:center;gap:6px}
+.pv-sec .seg button small{font-weight:600;opacity:.6;font-variant-numeric:tabular-nums}
+.pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.pc{position:relative;display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 16px 13px;box-shadow:var(--shadow);cursor:pointer;min-width:0;overflow:hidden;transition:transform .22s var(--ease), box-shadow .22s, border-color .22s;animation:pvin .42s var(--ease) both;animation-delay:calc(min(var(--i,0), 14) * 28ms)}
+.pc::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--sc);opacity:.0;transition:opacity .2s}
+.pc:hover{transform:translateY(-2px);box-shadow:var(--shadow-h);border-color:var(--line2)}
+.pc:hover::before{opacity:.9}
+.pc:focus-visible{outline:2px solid var(--accent-line);outline-offset:2px}
+@keyframes pvin{from{opacity:0;transform:translateY(8px)}}
+.pc-top{display:flex;align-items:center;gap:11px;min-width:0}
+.pc-av{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-content:center;font-weight:600;font-size:14px;letter-spacing:-.01em;color:var(--tc);background:color-mix(in srgb, var(--tc) 13%, var(--panel));box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--tc) 22%, transparent)}
+.pc-id{flex:1;min-width:0}
+.pc-name{font-weight:600;font-size:14.5px;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-host{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);max-width:100%;text-decoration:none;transition:color .15s}
+.pc-host span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-host:hover{color:var(--accent)}
+.pc-host svg{width:11px;height:11px;flex:none;opacity:.7}
+.pc-type{font-size:12px;color:var(--muted2)}
+.pp{flex:none;display:inline-flex;align-items:center;gap:6px;padding:3px 9px 3px 8px;border-radius:999px;font-size:11.5px;font-weight:550;font-weight:500;white-space:nowrap;background:color-mix(in srgb, var(--sc) 13%, transparent);color:color-mix(in srgb, var(--sc) 72%, var(--text));align-self:flex-start}
+.pp i{width:6px;height:6px;border-radius:50%;background:var(--sc);flex:none}
+.pp.live i{box-shadow:0 0 0 3px color-mix(in srgb, var(--sc) 22%, transparent)}
+.pc-note{font-size:12.8px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0}
+.pc-foot{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted2)}
+.pc-foot .ty{padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted);font-weight:500}
+.pc-foot .earn{font-weight:600;color:var(--money);font-variant-numeric:tabular-nums}
+.pc-foot .earn.zero{color:var(--muted2);font-weight:500}
+.pc-foot .chk{margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pv-empty{background:var(--panel);border:1px dashed var(--line2);border-radius:20px;padding:10px}
+.pv .btn.sm svg{width:15px;height:15px}
+#ratesModal .rt-row{display:grid;grid-template-columns:minmax(0,1.2fr) 90px minmax(0,1.4fr) 34px;gap:8px;align-items:center;margin-bottom:8px}
+#ratesModal .rt-row .input{padding:9px 11px}
+#ratesModal .rt-head{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+#ratesModal .rt-del{width:34px;height:34px;border-radius:10px;display:grid;place-content:center;color:var(--muted)}
+#ratesModal .rt-del:hover{background:var(--over);color:var(--danger)}
+#ratesModal .rt-del svg{width:15px;height:15px}
+@media (max-width:1100px){
+  .pv-top{grid-template-columns:minmax(0,1fr)}
+  .pv-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pk.wide{grid-column:auto}
+}
+@media (max-width:760px){
+  #platView{padding-top:8px}
+  .pv{gap:12px}
+  .rc{padding:16px 14px 13px;border-radius:20px;gap:12px}
+  .rc-grid{display:flex;overflow-x:auto;gap:8px;margin:0 -14px;padding:2px 14px 4px;scroll-snap-type:x proximity;scrollbar-width:none}
+  .rc-grid::-webkit-scrollbar{display:none}
+  .rc-item{flex:0 0 124px;scroll-snap-align:start;padding:10px 12px}
+  .rc-amt{font-size:23px}
+  .pv-kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .pk{padding:10px 11px;border-radius:16px}
+  .pk .k{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pk .v{font-size:20px}
+  .pk .s{font-size:11px}
+  .pv-sec{gap:8px;flex-wrap:wrap}
+  .pv-sec .seg{flex-basis:100%}
+  .pv-sec .seg{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+  .pv-sec .seg button{white-space:nowrap}
+  .pv-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pc{padding:14px 14px 12px;border-radius:18px}
+  .bottom-nav .side-item .lbl{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  #ratesModal .rt-row{grid-template-columns:minmax(0,1fr) 80px 34px}
+  #ratesModal .rt-row .rt-note{grid-column:1 / 3}
+  #ratesModal .rt-head span:nth-child(3){display:none}
+}
+.lbl-short{display:none}
+@media (max-width:760px){.bottom-nav .lbl-full{display:none}.bottom-nav .lbl-short{display:inline}}
 </style>
 </head>
 <body>
@@ -705,6 +805,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;back
       <main class="board view" id="board"></main>
       <section class="view scroll" id="planView" hidden></section>
       <section class="view scroll" id="allView" hidden></section>
+      <section class="view scroll" id="platView" hidden></section>
     </div>
   </div>
   <nav class="bottom-nav" id="bottomNav"></nav>
@@ -772,6 +873,13 @@ ru: {
   dealsN: ['сделка', 'сделки', 'сделок'],
   menu: 'Меню', moveTo: 'Переместить', moveTitle: 'Переместить в этап', nowHere: 'сейчас здесь', editDeal: 'Открыть сделку', movedTo: 'Перемещено: {0}', sortBy: 'Сортировка', showCal: 'Показать календарь', hideCal: 'Скрыть календарь',
   fmt: { 'пост': 'пост', 'квота': 'квота', 'репост': 'репост', 'статья': 'статья', 'коммент': 'коммент', 'пакет': 'пакет' },
+  vPlatforms: 'Площадки и ставки', vPlatformsShort: 'Площадки',
+  rcTitle: 'Стандартные ставки', rcSub: 'для всех ответов брендам, USD', rcEmpty: 'Ставки пока не заданы', rcEmptyHint: 'Добавь ставки кнопкой «Изменить ставки».', editRates: 'Изменить ставки', rateName: 'Формат', rateAmount: 'Цена, $', rateNote: 'Примечание', addRate: 'Добавить строку', ratesFoot: 'Пакеты и серии', ratesSaved: 'Ставки сохранены', removeRate: 'Убрать строку',
+  pkPlatforms: 'Площадки', pkActive: 'Активные', pkEarned: 'Заработано', pkAttention: 'нужен вход: {0}', pkOfTotal: 'из {0}', pkWithEarned: 'с заработком: {0}',
+  platTitle: 'Площадки', addPlatform: 'Добавить площадку', editPlatform: 'Площадка', platEmpty: 'Площадок пока нет', platEmptyHint: 'Добавь первую площадку кнопкой «Добавить площадку».', platNoneFilter: 'В этой группе пусто',
+  pName: 'Название', pUrl: 'Ссылка', pType: 'Тип', pStatus: 'Статус', pEarned: 'Баланс / заработано, $', pChecked: 'Проверено', pNote: 'Заметка', pNoteEn: 'Заметка (EN)', needName: 'Укажи название', platformSaved: 'Площадка сохранена', platformDeleted: 'Площадка удалена', checkedOn: 'проверено {0}', openSite: 'Открыть сайт',
+  pt: { agency: 'агентство', marketplace: 'маркетплейс', networking: 'нетворкинг', analytics: 'аналитика' },
+  ps: { active: 'активна', review: 'на рассмотрении', applied: 'заявка подана', signedout: 'нужен вход', waitlist: 'лист ожидания', paused: 'на паузе', listed: 'в каталоге', onboarding: 'регистрация не завершена' },
 },
 en: {
   title: 'Ads · CRM', boardTitle: 'Ads · CRM', boardSub: 'X advertising deals',
@@ -813,6 +921,13 @@ en: {
   dealsN: ['deal', 'deals', 'deals'],
   menu: 'Menu', moveTo: 'Move', moveTitle: 'Move to stage', nowHere: 'current', editDeal: 'Open deal', movedTo: 'Moved: {0}', sortBy: 'Sort by', showCal: 'Show calendar', hideCal: 'Hide calendar',
   fmt: { 'пост': 'post', 'квота': 'quote', 'репост': 'repost', 'статья': 'article', 'коммент': 'comment', 'пакет': 'package' },
+  vPlatforms: 'Platforms & rates', vPlatformsShort: 'Platforms',
+  rcTitle: 'Standard rates', rcSub: 'for all brand replies, USD', rcEmpty: 'No rates yet', rcEmptyHint: 'Add rates with “Edit rates”.', editRates: 'Edit rates', rateName: 'Format', rateAmount: 'Price, $', rateNote: 'Note', addRate: 'Add row', ratesFoot: 'Packages & series', ratesSaved: 'Rates saved', removeRate: 'Remove row',
+  pkPlatforms: 'Platforms', pkActive: 'Active', pkEarned: 'Earned', pkAttention: 'need login: {0}', pkOfTotal: 'of {0}', pkWithEarned: 'with earnings: {0}',
+  platTitle: 'Platforms', addPlatform: 'Add platform', editPlatform: 'Platform', platEmpty: 'No platforms yet', platEmptyHint: 'Add the first one with “Add platform”.', platNoneFilter: 'Nothing in this group',
+  pName: 'Name', pUrl: 'Link', pType: 'Type', pStatus: 'Status', pEarned: 'Balance / earned, $', pChecked: 'Last checked', pNote: 'Note', pNoteEn: 'Note (EN)', needName: 'Enter a name', platformSaved: 'Platform saved', platformDeleted: 'Platform deleted', checkedOn: 'checked {0}', openSite: 'Open site',
+  pt: { agency: 'agency', marketplace: 'marketplace', networking: 'networking', analytics: 'analytics' },
+  ps: { active: 'active', review: 'in review', applied: 'applied', signedout: 'needs login', waitlist: 'waitlist', paused: 'paused', listed: 'listed', onboarding: 'onboarding not finished' },
 }};
 let LANG = document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'ru';
 function t(k, a) {
@@ -942,7 +1057,40 @@ function normalize(d) {
   });
   // drop cards that were deleted later elsewhere
   d.cards = d.cards.filter((c) => !(d.deleted[c.id] && d.deleted[c.id] >= c.updatedAt));
+  // platforms & rates (optional top-level keys; absent in older data)
+  if ('platforms' in d) {
+    d.platforms = Array.isArray(d.platforms) ? d.platforms.filter((p) => p && typeof p === 'object') : [];
+    d.platforms.forEach((p) => { if (!p.id) p.id = pid(); p.updatedAt = p.updatedAt || p.createdAt || ''; });
+  }
+  if ('platformsDeleted' in d && (!d.platformsDeleted || typeof d.platformsDeleted !== 'object' || Array.isArray(d.platformsDeleted))) d.platformsDeleted = {};
+  if (Array.isArray(d.platforms)) { const pd = d.platformsDeleted || {}; d.platforms = d.platforms.filter((p) => !(pd[p.id] && pd[p.id] >= (p.updatedAt || ''))); }
+  if ('rates' in d && (!d.rates || typeof d.rates !== 'object' || Array.isArray(d.rates))) delete d.rates;
+  if (d.rates && !Array.isArray(d.rates.items)) d.rates.items = [];
   return d;
+}
+const pid = () => 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+// platforms: per item newer updatedAt wins, deletions win if newer; a side without the key (older writer) never erases it
+function mergePlatforms(a, b, out) {
+  const aHas = Array.isArray(a.platforms), bHas = Array.isArray(b.platforms);
+  const deleted = Object.assign({}, a.platformsDeleted || {});
+  for (const [id, t] of Object.entries(b.platformsDeleted || {})) if (!deleted[id] || t > deleted[id]) deleted[id] = t;
+  if (aHas || bHas) {
+    const map = new Map();
+    for (const p of (aHas ? a.platforms : []).concat(bHas ? b.platforms : [])) {
+      if (!p || !p.id) continue;
+      const prev = map.get(p.id);
+      if (!prev || (p.updatedAt || '') >= (prev.updatedAt || '')) map.set(p.id, p);
+    }
+    out.platforms = [...map.values()].filter((p) => !(deleted[p.id] && deleted[p.id] >= (p.updatedAt || '')));
+  }
+  if (Object.keys(deleted).length) out.platformsDeleted = deleted;
+  const ar = a.rates && typeof a.rates === 'object' ? a.rates : null, br = b.rates && typeof b.rates === 'object' ? b.rates : null;
+  if (ar && br) out.rates = (br.updatedAt || '') >= (ar.updatedAt || '') ? br : ar;
+  else if (ar || br) out.rates = ar || br;
+  // keep any other unknown top-level keys
+  const known = ['v', 'updatedAt', 'cards', 'deleted', 'platforms', 'platformsDeleted', 'rates'];
+  for (const src of [a, b]) for (const k of Object.keys(src)) if (!known.includes(k) && !(k in out)) out[k] = src[k];
+  return out;
 }
 // merge two boards: per card the newer updatedAt wins; deletions win if newer than the card
 function mergeData(a, b) {
@@ -956,7 +1104,7 @@ function mergeData(a, b) {
   }
   const cards = [...map.values()].filter((c) => !(deleted[c.id] && deleted[c.id] >= c.updatedAt));
   cards.sort((x, y) => String(x.createdAt || '').localeCompare(String(y.createdAt || '')));
-  return { v: 1, updatedAt: nowIso(), cards, deleted };
+  return mergePlatforms(a, b, { v: 1, updatedAt: nowIso(), cards, deleted });
 }
 
 /* ======================= state ======================= */
@@ -968,7 +1116,7 @@ const S = {
   token: lsGet(LS.token) || '',
   saving: false, saveAgain: false, saveTimer: null,
   status: 'ok', statusText: '', statusKey: '',
-  view: ['funnel', 'plan', 'all'].includes(lsGet(LS.view)) ? lsGet(LS.view) : 'funnel',
+  view: ['funnel', 'plan', 'all', 'platforms'].includes(lsGet(LS.view)) ? lsGet(LS.view) : 'funnel',
   errMsg: null,
 };
 
@@ -1178,13 +1326,14 @@ const NAV_ICONS = {
   funnel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>',
   plan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
   all: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></svg>',
+  platforms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2"/><path d="M17.2 13.8v6.4M15.4 15.3h2.7a1.2 1.2 0 0 1 0 2.4h-1.8a1.2 1.2 0 0 0 0 2.4h2.7"/></svg>',
   collapse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>',
 };
 function renderNav() {
-  const items = [['funnel', 'vFunnel'], ['plan', 'vPlan'], ['all', 'vAll']];
+  const items = [['funnel', 'vFunnel'], ['plan', 'vPlan'], ['all', 'vAll'], ['platforms', 'vPlatforms']];
   const counts = { funnel: S.data.cards.filter((c) => c.stage !== 'archive').length, all: S.data.cards.length,
-    plan: S.data.cards.filter((c) => ['budget', 'paid'].includes(c.stage)).length };
-  const html = items.map(([v, k]) => '<button type="button" class="side-item' + (S.view === v ? ' on' : '') + '" data-view="' + v + '" title="' + esc(t(k)) + '">' + NAV_ICONS[v] + '<span class="lbl">' + esc(t(k)) + '</span>' + (S.key ? '<span class="cnt">' + counts[v] + '</span>' : '') + '</button>').join('');
+    plan: S.data.cards.filter((c) => ['budget', 'paid'].includes(c.stage)).length, platforms: platformsOf().length };
+  const html = items.map(([v, k]) => '<button type="button" class="side-item' + (S.view === v ? ' on' : '') + '" data-view="' + v + '" title="' + esc(t(k)) + '">' + NAV_ICONS[v] + '<span class="lbl' + (v === 'platforms' ? ' lbl-full' : '') + '">' + esc(t(k)) + '</span>' + (v === 'platforms' ? '<span class="lbl lbl-short">' + esc(t('vPlatformsShort')) + '</span>' : '') + (S.key ? '<span class="cnt">' + counts[v] + '</span>' : '') + '</button>').join('');
   const collapsed = document.documentElement.classList.contains('side-collapsed');
   $('#side').innerHTML = html + '<button type="button" class="side-item side-collapse" id="sideToggle" title="' + esc(collapsed ? t('expand') : t('collapse')) + '">' + NAV_ICONS.collapse + '<span class="lbl">' + esc(collapsed ? t('expand') : t('collapse')) + '</span></button>';
   $('#bottomNav').innerHTML = html;
@@ -1198,7 +1347,7 @@ document.addEventListener('click', (e) => {
   }
 });
 function setView(v) {
-  if (!['funnel', 'plan', 'all'].includes(v)) v = 'funnel';
+  if (!['funnel', 'plan', 'all', 'platforms'].includes(v)) v = 'funnel';
   S.view = v; lsSet(LS.view, v);
   renderNav();
   if (S.key && !$('#app').hidden) render();
@@ -1361,8 +1510,11 @@ function render() {
   $('#board').hidden = S.view !== 'funnel';
   $('#planView').hidden = S.view !== 'plan';
   $('#allView').hidden = S.view !== 'all';
+  $('#platView').hidden = S.view !== 'platforms';
+  $('#stats').hidden = S.view === 'platforms';
   if (S.view === 'funnel') renderBoard();
   else if (S.view === 'plan') renderPlan();
+  else if (S.view === 'platforms') renderPlatforms();
   else renderAll();
   renderStageBar();
   updateFab();
@@ -1915,6 +2067,7 @@ function openSettings() {
   if (ct) ct.addEventListener('click', () => { S.token = ''; lsDel(LS.token); $('#f_token', ov).value = ''; ct.remove(); refreshStatus(); toast(t('tokenCleared')); });
   $('#exportBtn', ov).addEventListener('click', () => {
     const out = { v: 1, exportedAt: nowIso(), stages: STAGES.map((s) => ({ id: s.id, name: s.name })), cards: S.data.cards, deleted: S.data.deleted };
+    ['platforms', 'platformsDeleted', 'rates'].forEach((k) => { if (k in S.data) out[k] = S.data[k]; });
     download('ad-crm-' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(out, null, 2));
   });
   $('#importBtn', ov).addEventListener('click', () => $('#importFile', ov).click());
@@ -1936,7 +2089,8 @@ function openSettings() {
       const ids = new Set(next.cards.map((c) => c.id));
       S.data.cards.forEach((c) => { if (!ids.has(c.id)) next.deleted[c.id] = tm; });
       next.cards = next.cards.filter((c) => !(next.deleted[c.id] && next.deleted[c.id] >= c.updatedAt));
-      S.data = next;
+      ['platforms', 'platformsDeleted', 'rates'].forEach((k) => { if (k in j) next[k] = j[k]; else if (k in S.data) next[k] = S.data[k]; });
+      S.data = normalize(next);
       ov.remove(); changed(); toast(t('imported', next.cards.length));
     } catch (ex) { toast(t('importFail', ex.message || ex)); }
   });
@@ -2106,6 +2260,245 @@ if (window.matchMedia) {
   if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
 }
 
+
+/* ======================= platforms & rates ======================= */
+const PTYPES = ['marketplace', 'agency', 'networking', 'analytics'];
+const PSTATUS = {
+  active: '#16a36a', review: '#f59e0b', applied: '#4f7cff', signedout: '#e5484d', waitlist: '#8b5cf6', paused: '#9aa1b1', listed: '#0ea5a4', onboarding: '#f97316',
+};
+const TYPE_COLORS = { marketplace: '#5563e8', agency: '#8b5cf6', networking: '#0ea5a4', analytics: '#d97706' };
+const PV = { filter: '' };
+function platformsOf() { return Array.isArray(S.data.platforms) ? S.data.platforms : []; }
+function ratesOf() { return S.data.rates && typeof S.data.rates === 'object' && Array.isArray(S.data.rates.items) ? S.data.rates : null; }
+function loc(o, k) { // bilingual data field: k + 'En' for English, falls back to k
+  if (!o) return '';
+  if (LANG === 'en' && o[k + 'En']) return String(o[k + 'En']);
+  return String(o[k] == null ? '' : o[k]);
+}
+const ptypeName = (x) => (t('pt')[x] || x || '');
+const pstatusName = (x) => (t('ps')[x] || x || '');
+const pstatusColor = (x) => PSTATUS[x] || '#9aa1b1';
+function hostOf(u) { try { const x = new URL(safeUrl(u)); return (x.host.replace(/^www\./, '') + (x.pathname && x.pathname !== '/' ? x.pathname.replace(/\/$/, '') : '')); } catch (e) { return String(u || '').replace(/^https?:\/\//, ''); } }
+function earnedOf(p) {
+  if (hasNum(p.earned)) return Number(p.earned);
+  if (hasNum(p.balance)) return Number(p.balance);
+  const m = /\$\s*([\d.,]+)/.exec(String(p.balance || p.earned || ''));
+  return m ? Number(m[1].replace(',', '.')) : null;
+}
+function monogram(name) {
+  const s = String(name || '?').replace(/[^\p{L}\p{N} ]/gu, ' ').trim();
+  const parts = s.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2 && /^\p{L}/u.test(parts[1])) return (parts[0][0] + parts[1][0]).toUpperCase();
+  return (parts[0] || '?').slice(0, 2).replace(/^./, (c) => c.toUpperCase());
+}
+const ICON_EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+const ICON_INFO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
+
+function rateCardHtml() {
+  const R = ratesOf();
+  const items = R ? R.items.filter((x) => x && typeof x === 'object') : [];
+  let body;
+  if (!items.length) body = '<div class="pv-empty">' + emptyHtml(t('rcEmpty'), t('rcEmptyHint')) + '</div>';
+  else body = '<div class="rc-grid">' + items.map((x, i) => '<div class="rc-item" style="--i:' + i + '" data-editrates role="button" tabindex="0">' +
+      '<div class="rc-name">' + esc(loc(x, 'label') || x.id || '') + '</div>' +
+      '<div class="rc-amt">' + (hasNum(x.amount) ? esc(fmtMoney(x.amount)) : esc(x.amount || '—')) + '</div>' +
+      (loc(x, 'note') ? '<div class="rc-note">' + esc(loc(x, 'note')) + '</div>' : '') + '</div>').join('') + '</div>';
+  const foot = R && loc(R, 'note') ? '<div class="rc-f">' + ICON_INFO + '<span>' + esc(loc(R, 'note')) + '</span></div>' : '';
+  return '<section class="rc"><div class="rc-h"><div><div class="eyebrow">' + esc(t('boardTitle')) + '</div><h2>' + esc(t('rcTitle')) + '</h2><div class="rc-sub">' + esc(t('rcSub')) + '</div></div><span class="spacer"></span>' +
+    '<button type="button" class="btn sm" data-editrates>' + ICON_EDIT + '<span>' + esc(t('editRates')) + '</span></button></div>' + body + foot + '</section>';
+}
+function kpisHtml(list) {
+  const active = list.filter((p) => p.status === 'active').length;
+  const attention = list.filter((p) => p.status === 'signedout' || p.status === 'onboarding').length;
+  const earned = list.reduce((a, p) => a + (earnedOf(p) || 0), 0);
+  const types = {};
+  list.forEach((p) => { if (p.type) types[p.type] = (types[p.type] || 0) + 1; });
+  const typeLine = Object.keys(types).map((k) => types[k] + ' ' + ptypeName(k)).join(' · ');
+  return '<div class="pv-kpis">' +
+    '<div class="pk"><div class="k">' + esc(t('pkPlatforms')) + '</div><div class="v num">' + list.length + '</div><div class="s" title="' + esc(typeLine) + '">' + esc(typeLine || '—') + '</div></div>' +
+    '<div class="pk"><div class="k"><i style="background:#16a36a"></i>' + esc(t('pkActive')) + '</div><div class="v num">' + active + '</div><div class="s">' + (attention ? esc(t('pkAttention', attention)) : esc(t('pkOfTotal', list.length))) + '</div></div>' +
+    '<div class="pk money wide"><div class="k"><i style="background:var(--ok)"></i>' + esc(t('pkEarned')) + '</div><div class="v num">' + esc(fmtMoney(earned)) + '</div><div class="s">' + esc(t('pkWithEarned', list.filter((p) => (earnedOf(p) || 0) > 0).length)) + '</div></div>' +
+    '</div>';
+}
+function platformCardHtml(p, i) {
+  const url = safeUrl(p.url);
+  const st = p.status || '';
+  const e = earnedOf(p);
+  const earnText = e != null ? fmtMoney(e) : (p.balance || p.earned ? String(p.balance || p.earned) : '');
+  const tc = TYPE_COLORS[p.type] || '#6b7280';
+  return '<article class="pc" style="--i:' + i + ';--sc:' + pstatusColor(st) + ';--tc:' + tc + '" data-pedit="' + esc(p.id) + '" tabindex="0" role="button">' +
+    '<div class="pc-top"><div class="pc-av">' + esc(monogram(p.name)) + '</div>' +
+      '<div class="pc-id"><div class="pc-name">' + esc(p.name || t('untitled')) + '</div>' +
+      (url ? '<a class="pc-host" href="' + esc(url) + '" target="_blank" rel="noopener" data-link title="' + esc(t('openSite')) + '"><span>' + esc(hostOf(url)) + '</span>' + ICON_EXT + '</a>' : (p.type ? '<span class="pc-type">' + esc(ptypeName(p.type)) + '</span>' : '')) + '</div>' +
+      (st ? '<span class="pp' + (st === 'active' ? ' live' : '') + '" style="--sc:' + pstatusColor(st) + '"><i></i>' + esc(pstatusName(st)) + '</span>' : '') +
+    '</div>' +
+    (loc(p, 'note') ? '<div class="pc-note">' + esc(loc(p, 'note')) + '</div>' : '') +
+    '<div class="pc-foot">' + (p.type ? '<span class="ty">' + esc(ptypeName(p.type)) + '</span>' : '') +
+      (earnText ? '<span class="earn' + (e === 0 ? ' zero' : '') + '">' + esc(earnText) + '</span>' : '') +
+      (p.checked ? '<span class="chk">' + esc(t('checkedOn', fmtDate(p.checked))) + '</span>' : '') + '</div>' +
+    '</article>';
+}
+function renderPlatforms() {
+  const list = platformsOf();
+  const order = Object.keys(PSTATUS);
+  const sorted = list.slice().sort((a, b) => {
+    const x = order.indexOf(a.status), y = order.indexOf(b.status);
+    return (x < 0 ? 99 : x) - (y < 0 ? 99 : y);
+  });
+  const groups = [['', t('all')], ['active', pstatusName('active')]];
+  ['review', 'applied', 'signedout', 'onboarding', 'waitlist', 'listed', 'paused'].forEach((s) => { if (list.some((p) => p.status === s)) groups.push([s, pstatusName(s)]); });
+  if (PV.filter && !groups.some((g) => g[0] === PV.filter)) PV.filter = '';
+  const shown = sorted.filter((p) => !PV.filter || p.status === PV.filter);
+  const seg = list.length ? '<div class="seg">' + groups.map(([k, l]) => '<button type="button" data-pfilter="' + k + '"' + (PV.filter === k ? ' class="on"' : '') + '>' + esc(l) + '<small>' + (k ? list.filter((p) => p.status === k).length : list.length) + '</small></button>').join('') + '</div>' : '';
+  let grid;
+  if (!list.length) grid = '<div class="pv-empty">' + emptyHtml(t('platEmpty'), t('platEmptyHint')) + '</div>';
+  else if (!shown.length) grid = '<div class="pv-empty">' + emptyHtml(t('platNoneFilter'), '') + '</div>';
+  else grid = '<div class="pv-grid">' + shown.map(platformCardHtml).join('') + '</div>';
+  const wrap = $('#platView');
+  const prevScroll = wrap.scrollTop;
+  wrap.innerHTML = '<div class="pv">' +
+    '<div class="pv-top">' + rateCardHtml() + kpisHtml(list) + '</div>' +
+    '<div class="pv-sec"><h2>' + esc(t('platTitle')) + '</h2>' + seg + '<span class="spacer"></span>' +
+      '<button type="button" class="btn sm primary" data-padd>' + ICON_PLUS + '<span>' + esc(t('addPlatform')) + '</span></button></div>' +
+    grid + '</div>';
+  wrap.scrollTop = prevScroll;
+}
+$('#platView').addEventListener('click', (e) => {
+  if (e.target.closest('[data-link]')) return;
+  const f = e.target.closest('[data-pfilter]');
+  if (f) { PV.filter = f.dataset.pfilter; renderPlatforms(); return; }
+  if (e.target.closest('[data-padd]')) { openPlatform(null); return; }
+  if (e.target.closest('[data-editrates]')) { openRates(); return; }
+  const c = e.target.closest('[data-pedit]');
+  if (c) openPlatform(c.dataset.pedit);
+});
+$('#platView').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const c = e.target.closest('[data-pedit]');
+  if (c && e.target === c) { e.preventDefault(); openPlatform(c.dataset.pedit); return; }
+  if (e.target.closest('[data-editrates]')) { e.preventDefault(); openRates(); }
+});
+
+function statusPillsHtml(cur) {
+  const keys = Object.keys(PSTATUS);
+  if (cur && !keys.includes(cur)) keys.push(cur);
+  return '<div class="stages" id="pStatusPick">' + keys.map((k) => '<button type="button" class="stage-pill' + (k === cur ? ' on' : '') + '" data-pstatus="' + esc(k) + '" style="--sc:' + pstatusColor(k) + '"><i></i>' + esc(pstatusName(k)) + '</button>').join('') + '</div>';
+}
+function openPlatform(id) {
+  const old = $('#platModal'); if (old) old.remove();
+  const p = id ? platformsOf().find((x) => x.id === id) : null;
+  const v = p || { name: '', url: '', type: 'marketplace', status: 'active', checked: todayYmd(), note: '', noteEn: '' };
+  let status = v.status || 'active';
+  const e = p ? earnedOf(p) : null;
+  const ov = document.createElement('div');
+  ov.className = 'overlay'; ov.id = 'platModal';
+  ov.innerHTML = '<form class="modal" id="platForm">' +
+    '<div class="modal-h"><h2>' + esc(p ? t('editPlatform') : t('addPlatform')) + '</h2><button type="button" class="x" data-close>' + xIcon() + '</button></div>' +
+    '<div class="field"><label>' + esc(t('pStatus')) + '</label>' + statusPillsHtml(status) + '</div>' +
+    '<div class="grid2"><div class="field"><label for="p_name">' + esc(t('pName')) + '</label><input class="input" id="p_name" value="' + esc(v.name) + '" autocomplete="off"></div>' +
+      '<div class="field"><label for="p_type">' + esc(t('pType')) + '</label><select class="input" id="p_type">' + PTYPES.concat(v.type && !PTYPES.includes(v.type) ? [v.type] : []).map((x) => '<option value="' + esc(x) + '"' + (x === v.type ? ' selected' : '') + '>' + esc(ptypeName(x)) + '</option>').join('') + '</select></div></div>' +
+    '<div class="field"><label for="p_url">' + esc(t('pUrl')) + '</label><input class="input" id="p_url" type="url" inputmode="url" value="' + esc(v.url || '') + '" placeholder="https://" autocapitalize="off"></div>' +
+    '<div class="grid2"><div class="field"><label for="p_earned">' + esc(t('pEarned')) + '</label><input class="input" id="p_earned" type="number" inputmode="decimal" min="0" step="0.01" value="' + esc(e == null ? '' : e) + '" placeholder="0"></div>' +
+      '<div class="field"><label for="p_checked">' + esc(t('pChecked')) + '</label><input class="input" id="p_checked" type="date" value="' + esc(v.checked || '') + '"></div></div>' +
+    '<div class="field"><label for="p_note">' + esc(t('pNote')) + '</label><textarea class="input" id="p_note">' + esc(v.note || '') + '</textarea></div>' +
+    '<div class="field"><label for="p_note_en">' + esc(t('pNoteEn')) + '</label><textarea class="input" id="p_note_en">' + esc(v.noteEn || '') + '</textarea></div>' +
+    '<div class="modal-f" style="margin-top:6px">' + (p ? '<button type="button" class="btn danger" id="pDelete">' + esc(t('delete')) + '</button>' : '') + '<span class="spacer"></span><button type="button" class="btn" data-close>' + esc(t('cancel') || 'OK') + '</button><button type="submit" class="btn primary">' + esc(t('save') || 'Save') + '</button></div>' +
+    '</form>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (ev) => {
+    if (ev.target === ov || ev.target.closest('[data-close]')) { closeModal(ov); return; }
+    const s = ev.target.closest('[data-pstatus]');
+    if (s) { status = s.dataset.pstatus; ov.querySelectorAll('[data-pstatus]').forEach((b) => b.classList.toggle('on', b === s)); return; }
+    if (ev.target.closest('#pDelete') && p) {
+      S.data.platforms = platformsOf().filter((x) => x.id !== p.id);
+      if (!S.data.platformsDeleted || typeof S.data.platformsDeleted !== 'object') S.data.platformsDeleted = {};
+      S.data.platformsDeleted[p.id] = nowIso();
+      closeModal(ov); changed(); toast(t('platformDeleted'));
+    }
+  });
+  $('#platForm', ov).addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const name = $('#p_name', ov).value.trim();
+    if (!name) { $('#p_name', ov).focus(); toast(t('needName')); return; }
+    const earnedRaw = $('#p_earned', ov).value.trim().replace(',', '.');
+    const tm = nowIso();
+    const fields = {
+      name, url: $('#p_url', ov).value.trim(), type: $('#p_type', ov).value, status,
+      checked: $('#p_checked', ov).value, note: $('#p_note', ov).value.trim(), noteEn: $('#p_note_en', ov).value.trim(),
+    };
+    if (!fields.noteEn) delete fields.noteEn;
+    if (!Array.isArray(S.data.platforms)) S.data.platforms = [];
+    if (p) {
+      const cur = S.data.platforms.find((x) => x.id === p.id);
+      if (cur) {
+        Object.assign(cur, fields);
+        if (!fields.noteEn) delete cur.noteEn;
+        if (earnedRaw === '') { delete cur.earned; if (hasNum(cur.balance)) delete cur.balance; }
+        else { cur.earned = Number(earnedRaw); if (hasNum(cur.balance)) delete cur.balance; }
+        cur.updatedAt = tm;
+      }
+    } else {
+      const np = Object.assign({ id: pid(), createdAt: tm, updatedAt: tm }, fields);
+      if (earnedRaw !== '') np.earned = Number(earnedRaw);
+      S.data.platforms.push(np);
+    }
+    closeModal(ov); changed(); toast(t('platformSaved'));
+  });
+  setTimeout(() => { if (!p) $('#p_name', ov).focus(); }, 60);
+}
+
+function rateRowHtml(x) {
+  x = x || {};
+  return '<div class="rt-row" data-rrow data-id="' + esc(x.id || '') + '">' +
+    '<input class="input rt-label" value="' + esc(x.label || '') + '" placeholder="' + esc(t('rateName')) + '" autocomplete="off">' +
+    '<input class="input rt-amt" type="number" inputmode="decimal" min="0" step="0.01" value="' + esc(hasNum(x.amount) ? x.amount : '') + '" placeholder="0">' +
+    '<input class="input rt-note" value="' + esc(x.note || '') + '" placeholder="' + esc(t('rateNote')) + '" autocomplete="off">' +
+    '<button type="button" class="rt-del" data-rdel title="' + esc(t('removeRate')) + '">' + xIcon() + '</button>' +
+    '<input type="hidden" class="rt-label-en" value="' + esc(x.labelEn || '') + '"><input type="hidden" class="rt-note-en" value="' + esc(x.noteEn || '') + '">' +
+    '</div>';
+}
+function openRates() {
+  const old = $('#ratesModal'); if (old) old.remove();
+  const R = ratesOf() || { items: [] };
+  const ov = document.createElement('div');
+  ov.className = 'overlay'; ov.id = 'ratesModal';
+  ov.innerHTML = '<form class="modal" id="ratesForm">' +
+    '<div class="modal-h"><h2>' + esc(t('rcTitle')) + '</h2><button type="button" class="x" data-close>' + xIcon() + '</button></div>' +
+    '<div class="rt-row rt-head"><span>' + esc(t('rateName')) + '</span><span>' + esc(t('rateAmount')) + '</span><span>' + esc(t('rateNote')) + '</span><span></span></div>' +
+    '<div id="rtList">' + R.items.map(rateRowHtml).join('') + '</div>' +
+    '<button type="button" class="btn sm" id="rtAdd">' + ICON_PLUS + '<span>' + esc(t('addRate')) + '</span></button>' +
+    '<div class="field" style="margin-top:14px"><label for="rt_note">' + esc(t('ratesFoot')) + '</label><input class="input" id="rt_note" value="' + esc(R.note || '') + '" autocomplete="off"></div>' +
+    '<div class="field"><label for="rt_note_en">' + esc(t('ratesFoot')) + ' (EN)</label><input class="input" id="rt_note_en" value="' + esc(R.noteEn || '') + '" autocomplete="off"></div>' +
+    '<div class="modal-f"><span class="spacer"></span><button type="button" class="btn" data-close>' + esc(t('cancel') || 'Cancel') + '</button><button type="submit" class="btn primary">' + esc(t('save') || 'Save') + '</button></div>' +
+    '</form>';
+  document.body.appendChild(ov);
+  ov.addEventListener('click', (ev) => {
+    if (ev.target === ov || ev.target.closest('[data-close]')) { closeModal(ov); return; }
+    const d = ev.target.closest('[data-rdel]');
+    if (d) { d.closest('[data-rrow]').remove(); return; }
+    if (ev.target.closest('#rtAdd')) { $('#rtList', ov).insertAdjacentHTML('beforeend', rateRowHtml({})); }
+  });
+  $('#ratesForm', ov).addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const items = $$('[data-rrow]', ov).map((row) => {
+      const label = $('.rt-label', row).value.trim();
+      const amtRaw = $('.rt-amt', row).value.trim().replace(',', '.');
+      const o = { id: row.dataset.id || ('r_' + Math.random().toString(36).slice(2, 8)), label, amount: amtRaw === '' ? '' : Number(amtRaw), note: $('.rt-note', row).value.trim() };
+      const le = $('.rt-label-en', row).value.trim(), ne = $('.rt-note-en', row).value.trim();
+      if (le) o.labelEn = le;
+      if (ne) o.noteEn = ne;
+      if (!o.note) delete o.note;
+      return o;
+    }).filter((o) => o.label || o.amount !== '');
+    const prev = ratesOf() || {};
+    const next = Object.assign({}, prev, { items, note: $('#rt_note', ov).value.trim(), noteEn: $('#rt_note_en', ov).value.trim(), updatedAt: nowIso() });
+    if (!next.noteEn) delete next.noteEn;
+    S.data.rates = next;
+    closeModal(ov); changed(); toast(t('ratesSaved'));
+  });
+}
+
 /* ======================= boot ======================= */
 applyLang(LANG, false);
 (async function boot() {
@@ -2121,7 +2514,7 @@ applyLang(LANG, false);
 })();
 
 // for debugging / tests
-window.__crm = { S, STAGES, mergeData, moveCard, setView, applyLang, applyTheme };
+window.__crm = { S, STAGES, mergeData, normalize, moveCard, setView, applyLang, applyTheme };
 })();
 </script>
 </body>
